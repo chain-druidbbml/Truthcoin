@@ -204,6 +204,15 @@ source(file = &quot;ConsensusMechanism.r&quot;)
 ## Liar         0    0    1    1
 ## Liar         0    0    1    1
 ## 
+## $Filled
+##           C1.1 C2.1 C3.0 C4.0
+## True         1    1    0    0
+## Distort 1    1    0    0    0
+## True         1    1    0    0
+## Distort 2    1    1    1    0
+## Liar         0    0    1    1
+## Liar         0    0    1    1
+## 
 ## $Agents
 ##           OldRep ThisRep SmoothRep NArow ParticipationR RelativePart
 ## True      0.1667  0.2824    0.1782     0              1       0.1667
@@ -226,8 +235,6 @@ source(file = &quot;ConsensusMechanism.r&quot;)
 ## ConoutRAW         0.7000  0.528238 0.471762 0.3000
 ## Consensus Reward  0.4381  0.061860 0.061860 0.4381
 ## Certainty         0.1600  0.003189 0.003189 0.1600
-## Agreement         0.5138  0.915730 0.915730 0.5138
-## RelativeAg        0.1797  0.320302 0.320302 0.1797
 ## NAs Filled        0.0000  0.000000 0.000000 0.0000
 ## ParticipationC    1.0000  1.000000 1.000000 1.0000
 ## Contract Bonus    0.4381  0.061860 0.061860 0.4381
@@ -268,6 +275,15 @@ Chain(X = Scenarios$Base)
 ## Liar         0    0    1    1
 ## Liar         0    0    1    1
 ## 
+## [[1]]$Filled
+##           C1.1 C2.1 C3.0 C4.0
+## True         1    1    0    0
+## Distort 1    1    0    0    0
+## True         1    1    0    0
+## Distort 2    1    1    1    0
+## Liar         0    0    1    1
+## Liar         0    0    1    1
+## 
 ## [[1]]$Agents
 ##           OldRep ThisRep SmoothRep NArow ParticipationR RelativePart
 ## True      0.1667  0.2824    0.1782     0              1       0.1667
@@ -290,8 +306,6 @@ Chain(X = Scenarios$Base)
 ## ConoutRAW         0.7000  0.528238 0.471762 0.3000
 ## Consensus Reward  0.4381  0.061860 0.061860 0.4381
 ## Certainty         0.1600  0.003189 0.003189 0.1600
-## Agreement         0.5138  0.915730 0.915730 0.5138
-## RelativeAg        0.1797  0.320302 0.320302 0.1797
 ## NAs Filled        0.0000  0.000000 0.000000 0.0000
 ## ParticipationC    1.0000  1.000000 1.000000 1.0000
 ## Contract Bonus    0.4381  0.061860 0.061860 0.4381
@@ -300,6 +314,15 @@ Chain(X = Scenarios$Base)
 ## 
 ## [[2]]
 ## [[2]]$Original
+##           C1.1 C2.1 C3.0 C4.0
+## True         1    1    0    0
+## Distort 1    1    0    0    0
+## True         1    1    0    0
+## Distort 2    1    1    1    0
+## Liar         0    0    1    1
+## Liar         0    0    1    1
+## 
+## [[2]]$Filled
 ##           C1.1 C2.1 C3.0 C4.0
 ## True         1    1    0    0
 ## Distort 1    1    0    0    0
@@ -330,13 +353,27 @@ Chain(X = Scenarios$Base)
 ## ConoutRAW         0.7300  0.55414 0.44586 0.2700
 ## Consensus Reward  0.4047  0.09527 0.09527 0.4047
 ## Certainty         0.2116  0.01173 0.01173 0.2116
-## Agreement         0.4154  0.88986 0.88986 0.4154
-## RelativeAg        0.1591  0.34088 0.34088 0.1591
 ## NAs Filled        0.0000  0.00000 0.00000 0.0000
 ## ParticipationC    1.0000  1.00000 1.00000 1.0000
 ## Contract Bonus    0.4047  0.09527 0.09527 0.4047
 ## ConoutFinal       1.0000  1.00000 0.00000 0.0000
 </code></pre>
+
+<pre><code class="r">PlotJ(M = Scenarios$Base)
+</code></pre>
+
+<pre><code>## Loading required package: plyr
+</code></pre>
+
+<pre><code>## Attaching package: &#39;reshape&#39;
+</code></pre>
+
+<pre><code>## The following object is masked from &#39;package:plyr&#39;:
+## 
+## rename, round_any
+</code></pre>
+
+<p><img src="data:image/png;base64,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" alt="plot of chunk Base"/> </p>
 
 <p>Very good. Conforms quickly to a correct prediction.
 I&#39;m thinking one block per day, or something, assuming we smooth difficulty correctly.</p>
@@ -347,6 +384,15 @@ I&#39;m thinking one block per day, or something, assuming we smooth difficulty 
 </code></pre>
 
 <pre><code>## $Original
+##           C1.1 C2.1 C3.0 C4.0
+## True         0    0    1    1
+## Distort 1    0    1    1    1
+## True         0    0    1    1
+## Distort 2    0    0    0    1
+## Liar         1    1    0    0
+## Liar         1    1    0    0
+## 
+## $Filled
 ##           C1.1 C2.1 C3.0 C4.0
 ## True         0    0    1    1
 ## Distort 1    0    1    1    1
@@ -377,8 +423,6 @@ I&#39;m thinking one block per day, or something, assuming we smooth difficulty 
 ## ConoutRAW         0.3000  0.471762 0.528238 0.7000
 ## Consensus Reward  0.4381  0.061860 0.061860 0.4381
 ## Certainty         0.1600  0.003189 0.003189 0.1600
-## Agreement         0.5138  0.915730 0.915730 0.5138
-## RelativeAg        0.1797  0.320302 0.320302 0.1797
 ## NAs Filled        0.0000  0.000000 0.000000 0.0000
 ## ParticipationC    1.0000  1.000000 1.000000 1.0000
 ## Contract Bonus    0.4381  0.061860 0.061860 0.4381
@@ -407,6 +451,14 @@ Good.</p>
 ## True    1    1    0    0
 ## Liar    0    0    1    1
 ## 
+## $Filled
+##      C1.1 C2.1 C3.0 C4.0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## Liar    0    0    1    1
+## 
 ## $Agents
 ##      OldRep ThisRep SmoothRep NArow ParticipationR RelativePart RowBonus
 ## True    0.2    0.25     0.205     0              1          0.2    0.205
@@ -421,8 +473,6 @@ Good.</p>
 ## ConoutRAW         0.8200  0.8200 0.1800 0.1800
 ## Consensus Reward  0.2500  0.2500 0.2500 0.2500
 ## Certainty         0.4096  0.4096 0.4096 0.4096
-## Agreement         0.1937  0.1937 0.1937 0.1937
-## RelativeAg        0.2500  0.2500 0.2500 0.2500
 ## NAs Filled        0.0000  0.0000 0.0000 0.0000
 ## ParticipationC    1.0000  1.0000 1.0000 1.0000
 ## Contract Bonus    0.2500  0.2500 0.2500 0.2500
@@ -439,6 +489,20 @@ Factory(Scenarios$CoalitionalDeviance)
 </code></pre>
 
 <pre><code>## $Original
+##       [,1] [,2] [,3] [,4]
+## True     1    1    0    0
+## True     1    1    0    0
+## True     1    1    0    0
+## True     1    1    0    0
+## True     1    1    0    0
+## True     1    1    0    0
+## Diver    0    0    1    1
+## Liar     1    1    1    0
+## Liar     1    1    1    0
+## Liar     1    1    1    0
+## Liar     1    1    1    0
+## 
+## $Filled
 ##       [,1] [,2] [,3] [,4]
 ## True     1    1    0    0
 ## True     1    1    0    0
@@ -472,8 +536,6 @@ Factory(Scenarios$CoalitionalDeviance)
 ## ConoutRAW         0.9182  0.9182 0.43880 0.08182
 ## Consensus Reward  0.3178  0.3178 0.04651 0.31783
 ## Certainty         0.6995  0.6995 0.01498 0.69950
-## Agreement         0.3150  0.3150 0.88011 0.31499
-## RelativeAg        0.1726  0.1726 0.48223 0.17259
 ## NAs Filled        0.0000  0.0000 0.00000 0.00000
 ## ParticipationC    1.0000  1.0000 1.00000 1.00000
 ## Contract Bonus    0.3178  0.3178 0.04651 0.31783
@@ -486,6 +548,20 @@ Factory(Scenarios$CoalitionalDeviance2)
 </code></pre>
 
 <pre><code>## $Original
+##       [,1] [,2] [,3] [,4]
+## True     1    1    0    0
+## True     1    1    0    0
+## True     1    1    0    0
+## True     1    1    0    0
+## True     1    1    0    0
+## True     1    1    0    0
+## Diver    0    0    0    1
+## Liar     1    1    1    0
+## Liar     1    1    1    0
+## Liar     1    1    1    0
+## Liar     1    1    1    0
+## 
+## $Filled
 ##       [,1] [,2] [,3] [,4]
 ## True     1    1    0    0
 ## True     1    1    0    0
@@ -519,8 +595,6 @@ Factory(Scenarios$CoalitionalDeviance2)
 ## ConoutRAW         0.9182  0.9182  0.37727 0.08182
 ## Consensus Reward  0.3036  0.3036  0.08911 0.30363
 ## Certainty         0.6995  0.6995  0.06025 0.69950
-## Agreement         0.3150  0.3150  0.75152 0.31499
-## RelativeAg        0.1857  0.1857  0.44298 0.18567
 ## NAs Filled        0.0000  0.0000  0.00000 0.00000
 ## ParticipationC    1.0000  1.0000  1.00000 1.00000
 ## Contract Bonus    0.3036  0.3036  0.08911 0.30363
@@ -581,8 +655,8 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance2)
 </code></pre>
 
 <pre><code class="r">
-# [1] Success: &#39;Symmetric Friendly Fire&#39; (ie Team truth forms a coalition of
-# their own)
+# [1] Success: &#39;Symmetric Friendly Fire&#39; (ie Team truth forms a coalition
+# of their own)
 Scenarios$CoalitionalDeviance3 &lt;- Scenarios$CoalitionalDeviance2
 Scenarios$CoalitionalDeviance3[6, ] &lt;- c(0, 0, 1, 1)
 
@@ -759,6 +833,34 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## Lie 2    1    1    0    1    1
 ## Lie 2    1    1    0    1    1
 ## 
+## $Filled
+##       [,1] [,2] [,3] [,4] [,5]
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Truth    1    1    0    0    1
+## Lie 1    0    0    0    1    0
+## Lie 1    1    1    1    0    1
+## Lie 1    1    1    1    0    1
+## Lie 1    1    1    1    0    1
+## Lie 1    1    1    1    0    1
+## Lie 1    1    1    1    0    1
+## Lie 2    0    0    1    0    0
+## Lie 2    1    1    0    1    1
+## Lie 2    1    1    0    1    1
+## Lie 2    1    1    0    1    1
+## 
 ## $Agents
 ##       OldRep  ThisRep SmoothRep NArow ParticipationR RelativePart RowBonus
 ## Truth   0.04 0.046005   0.04060     0              1         0.04  0.04060
@@ -793,8 +895,6 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## ConoutRAW         0.9278  0.9278 0.2348 0.1561  0.9278
 ## Consensus Reward  0.2261  0.2261 0.1401 0.1817  0.2261
 ## Certainty         0.7320  0.7320 0.2812 0.4729  0.7320
-## Agreement         0.3616  0.3616 0.3092 0.1750  0.3616
-## RelativeAg        0.2305  0.2305 0.1971 0.1115  0.2305
 ## NAs Filled        0.0000  0.0000 0.0000 0.0000  0.0000
 ## ParticipationC    1.0000  1.0000 1.0000 1.0000  1.0000
 ## Contract Bonus    0.2261  0.2261 0.1401 0.1817  0.2261
@@ -879,6 +979,34 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## Truth 2    1    1    0    0    1
 ## Truth 2    1    1    0    0    1
 ## 
+## $Filled
+##         [,1] [,2] [,3] [,4] [,5]
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Truth      1    1    0    0    1
+## Lie 1      0    0    0    1    0
+## Lie 1      1    1    1    0    1
+## Lie 1      1    1    1    0    1
+## Lie 1      1    1    1    0    1
+## Lie 1      1    1    1    0    1
+## Lie 1      1    1    1    0    1
+## Truth 2    1    1    0    0    1
+## Truth 2    1    1    0    0    1
+## Truth 2    1    1    0    0    1
+## Truth 2    1    1    0    0    1
+## 
 ## $Agents
 ##         OldRep ThisRep SmoothRep NArow ParticipationR RelativePart
 ## Truth     0.04 0.04621   0.04062     0              1         0.04
@@ -934,17 +1062,15 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## Truth 2  0.04062
 ## 
 ## $Contracts
-##                     [,1]    [,2]     [,3]   [,4]    [,5]
-## First Loading    -0.3170 -0.3170 -0.77334 0.3170 -0.3170
-## ConoutRAW         0.9518  0.9518  0.18000 0.0482  0.9518
-## Consensus Reward  0.2124  0.2124  0.15043 0.2124  0.2124
-## Certainty         0.8165  0.8165  0.40960 0.8165  0.8165
-## Agreement         0.5140  0.5140  0.19369 0.5140  0.5140
-## RelativeAg        0.2285  0.2285  0.08609 0.2285  0.2285
-## NAs Filled        0.0000  0.0000  0.00000 0.0000  0.0000
-## ParticipationC    1.0000  1.0000  1.00000 1.0000  1.0000
-## Contract Bonus    0.2124  0.2124  0.15043 0.2124  0.2124
-## ConoutFinal       1.0000  1.0000  0.00000 0.0000  1.0000
+##                     [,1]    [,2]    [,3]   [,4]    [,5]
+## First Loading    -0.3170 -0.3170 -0.7733 0.3170 -0.3170
+## ConoutRAW         0.9518  0.9518  0.1800 0.0482  0.9518
+## Consensus Reward  0.2124  0.2124  0.1504 0.2124  0.2124
+## Certainty         0.8165  0.8165  0.4096 0.8165  0.8165
+## NAs Filled        0.0000  0.0000  0.0000 0.0000  0.0000
+## ParticipationC    1.0000  1.0000  1.0000 1.0000  1.0000
+## Contract Bonus    0.2124  0.2124  0.1504 0.2124  0.2124
+## ConoutFinal       1.0000  1.0000  0.0000 0.0000  1.0000
 </code></pre>
 
 <pre><code class="r">  CompareIncentives(Scenarios$CoalitionalDeviance7)
@@ -1005,6 +1131,20 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## Liar    1    1    1    0    1    1
 ## Liar    1    1    1    0    1    1
 ## 
+## $Filled
+##      [,1] [,2] [,3] [,4] [,5] [,6]
+## True    1    1    0    0    1    1
+## True    1    1    0    0    1    1
+## True    1    1    0    0    1    1
+## True    1    1    0    0    1    1
+## True    1    1    0    0    1    1
+## True    1    1    0    0    1    1
+## Liar    0    0    0    1    0    0
+## Liar    1    1    1    0    1    1
+## Liar    1    1    1    0    1    1
+## Liar    1    1    1    0    1    1
+## Liar    1    1    1    0    1    1
+## 
 ## $Agents
 ##       OldRep ThisRep SmoothRep NArow ParticipationR RelativePart RowBonus
 ## True 0.09091 0.09402   0.09122     0              1      0.09091  0.09122
@@ -1025,8 +1165,6 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## ConoutRAW         0.9182  0.9182  0.37086 0.08182  0.9182  0.9182
 ## Consensus Reward  0.1884  0.1884  0.05817 0.18837  0.1884  0.1884
 ## Certainty         0.6995  0.6995  0.06671 0.69950  0.6995  0.6995
-## Agreement         0.3150  0.3150  0.73421 0.31499  0.3150  0.3150
-## RelativeAg        0.1364  0.1364  0.31796 0.13641  0.1364  0.1364
 ## NAs Filled        0.0000  0.0000  0.00000 0.00000  0.0000  0.0000
 ## ParticipationC    1.0000  1.0000  1.00000 1.00000  1.0000  1.0000
 ## Contract Bonus    0.1884  0.1884  0.05817 0.18837  0.1884  0.1884
@@ -1091,6 +1229,32 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## Liar     1     0
 ## Liar     1     0
 ## 
+## $Filled
+##      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10] [,11] [,12] [,13]
+## True    1    1    0    0    1    1    0    0    1     1     0     0     1
+## True    1    1    0    0    1    1    0    0    1     1     0     0     1
+## True    1    1    0    0    1    1    0    0    1     1     0     0     1
+## True    1    1    0    0    1    1    0    0    1     1     0     0     1
+## True    1    1    0    0    1    1    0    0    1     1     0     0     1
+## True    1    1    0    0    1    1    0    0    1     1     0     0     1
+## Liar    0    0    0    1    0    0    0    1    0     0     0     1     0
+## Liar    1    1    1    0    1    1    1    0    1     1     1     0     1
+## Liar    1    1    1    0    1    1    1    0    1     1     1     0     1
+## Liar    1    1    1    0    1    1    1    0    1     1     1     0     1
+## Liar    1    1    1    0    1    1    1    0    1     1     1     0     1
+##      [,14] [,15]
+## True     1     0
+## True     1     0
+## True     1     0
+## True     1     0
+## True     1     0
+## True     1     0
+## Liar     0     1
+## Liar     1     0
+## Liar     1     0
+## Liar     1     0
+## Liar     1     0
+## 
 ## $Agents
 ##       OldRep ThisRep SmoothRep NArow ParticipationR RelativePart RowBonus
 ## True 0.09091 0.09091   0.09091     0              1      0.09091  0.09091
@@ -1111,8 +1275,6 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## ConoutRAW         0.91818  0.91818  0.37273 0.08182  0.91818  0.91818
 ## Consensus Reward  0.07744  0.07744  0.02357 0.07744  0.07744  0.07744
 ## Certainty         0.69950  0.69950  0.06479 0.69950  0.69950  0.69950
-## Agreement         0.31499  0.31499  0.73932 0.31499  0.31499  0.31499
-## RelativeAg        0.05252  0.05252  0.12326 0.05252  0.05252  0.05252
 ## NAs Filled        0.00000  0.00000  0.00000 0.00000  0.00000  0.00000
 ## ParticipationC    1.00000  1.00000  1.00000 1.00000  1.00000  1.00000
 ## Contract Bonus    0.07744  0.07744  0.02357 0.07744  0.07744  0.07744
@@ -1122,8 +1284,6 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## ConoutRAW         0.37273 0.08182  0.91818  0.91818  0.37273 0.08182
 ## Consensus Reward  0.02357 0.07744  0.07744  0.07744  0.02357 0.07744
 ## Certainty         0.06479 0.69950  0.69950  0.69950  0.06479 0.69950
-## Agreement         0.73932 0.31499  0.31499  0.31499  0.73932 0.31499
-## RelativeAg        0.12326 0.05252  0.05252  0.05252  0.12326 0.05252
 ## NAs Filled        0.00000 0.00000  0.00000  0.00000  0.00000 0.00000
 ## ParticipationC    1.00000 1.00000  1.00000  1.00000  1.00000 1.00000
 ## Contract Bonus    0.02357 0.07744  0.07744  0.07744  0.02357 0.07744
@@ -1133,8 +1293,6 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## ConoutRAW         0.91818  0.91818 0.08182
 ## Consensus Reward  0.07744  0.07744 0.07744
 ## Certainty         0.69950  0.69950 0.69950
-## Agreement         0.31499  0.31499 0.31499
-## RelativeAg        0.05252  0.05252 0.05252
 ## NAs Filled        0.00000  0.00000 0.00000
 ## ParticipationC    1.00000  1.00000 1.00000
 ## Contract Bonus    0.07744  0.07744 0.07744
@@ -1182,6 +1340,16 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## True    1    1    0    0
 ## True    1    1    0    0
 ## 
+## $Filled
+##      C1.1 C2.1 C3.0 C4.0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## 
 ## $Agents
 ##      OldRep ThisRep SmoothRep NArow ParticipationR RelativePart RowBonus
 ## True 0.1429  0.1429    0.1429     0              1       0.1429   0.1429
@@ -1198,8 +1366,6 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## ConoutRAW        1.00 1.00 0.00 0.00
 ## Consensus Reward 0.25 0.25 0.25 0.25
 ## Certainty        1.00 1.00 1.00 1.00
-## Agreement        1.00 1.00 1.00 1.00
-## RelativeAg       0.25 0.25 0.25 0.25
 ## NAs Filled       0.00 0.00 0.00 0.00
 ## ParticipationC   1.00 1.00 1.00 1.00
 ## Contract Bonus   0.25 0.25 0.25 0.25
@@ -1213,6 +1379,16 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ##      C1.1 C2.1 C3.0 C4.0
 ## True    1    1    0    0
 ## True    1   NA    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## True    1    1    0    0
+## 
+## $Filled
+##      C1.1 C2.1 C3.0 C4.0
+## True    1    1    0    0
+## True    1    1    0    0
 ## True    1    1    0    0
 ## True    1    1    0    0
 ## True    1    1    0    0
@@ -1235,8 +1411,6 @@ CompareIncentives(X = Scenarios$CoalitionalDeviance3)
 ## ConoutRAW        1.0000 1.0000 0.0000 0.0000
 ## Consensus Reward 0.2500 0.2500 0.2500 0.2500
 ## Certainty        1.0000 1.0000 1.0000 1.0000
-## Agreement        1.0000 1.0000 1.0000 1.0000
-## RelativeAg       0.2500 0.2500 0.2500 0.2500
 ## NAs Filled       0.0000 1.0000 0.0000 0.0000
 ## ParticipationC   1.0000 0.8571 1.0000 1.0000
 ## Contract Bonus   0.2503 0.2490 0.2503 0.2503
@@ -1264,6 +1438,16 @@ Factory(Scenarios$Incoherence)
 ## True    1  0.5    0    0
 ## True    1  0.5    0    0
 ## 
+## $Filled
+##      C1.1 C2.1 C3.0 C4.0
+## True    1  0.5    0    0
+## True    1  0.5    0    0
+## True    1  1.0    0    0
+## True    1  0.5    0    0
+## True    1  0.5    0    0
+## True    1  0.5    0    0
+## True    1  0.5    0    0
+## 
 ## $Agents
 ##      OldRep ThisRep SmoothRep NArow ParticipationR RelativePart RowBonus
 ## True 0.1429  0.1667    0.1452     0              1       0.1429   0.1452
@@ -1280,8 +1464,6 @@ Factory(Scenarios$Incoherence)
 ## ConoutRAW        1.0000 0.56429 0.0000 0.0000
 ## Consensus Reward 0.3196 0.04110 0.3196 0.3196
 ## Certainty        1.0000 0.01653 1.0000 1.0000
-## Agreement        1.0000 0.87550 1.0000 1.0000
-## RelativeAg       0.2580 0.22591 0.2580 0.2580
 ## NAs Filled       0.0000 0.00000 0.0000 0.0000
 ## ParticipationC   1.0000 1.00000 1.0000 1.0000
 ## Contract Bonus   0.3196 0.04110 0.3196 0.3196
@@ -1292,6 +1474,16 @@ Factory(Scenarios$Incoherence)
 </code></pre>
 
 <pre><code>## $Original
+##      C1.1 C2.1 C3.0 C4.0
+## True    1  0.5    0    0
+## True    1  0.5    0    0
+## True    1  1.0    0    0
+## True    1  0.5    0    0
+## True    1  0.5    0    0
+## True    1  0.5    0    0
+## True    1  0.0    0    0
+## 
+## $Filled
 ##      C1.1 C2.1 C3.0 C4.0
 ## True    1  0.5    0    0
 ## True    1  0.5    0    0
@@ -1317,8 +1509,6 @@ Factory(Scenarios$Incoherence)
 ## ConoutRAW        1.0000 0.4857143 0.0000 0.0000
 ## Consensus Reward 0.3302 0.0094340 0.3302 0.3302
 ## Certainty        1.0000 0.0008163 1.0000 1.0000
-## Agreement        1.0000 0.9230039 1.0000 1.0000
-## RelativeAg       0.2549 0.2352798 0.2549 0.2549
 ## NAs Filled       0.0000 0.0000000 0.0000 0.0000
 ## ParticipationC   1.0000 1.0000000 1.0000 1.0000
 ## Contract Bonus   0.3302 0.0094340 0.3302 0.3302
@@ -1340,6 +1530,13 @@ Incentive to switch to the consensus .5</p>
 ## [3,]    1    1    0    0
 ## [4,]    1    1    0    0
 ## 
+## $Filled
+##      C1.1 C2.1 C3.0 C4.0
+## [1,]    1    1    0    0
+## [2,]    1    1    0    0
+## [3,]    1    1    0    0
+## [4,]    1    1    0    0
+## 
 ## $Agents
 ##      OldRep ThisRep SmoothRep NArow ParticipationR RelativePart RowBonus
 ## [1,]   0.25    0.25      0.25     0              1         0.25     0.25
@@ -1353,8 +1550,6 @@ Incentive to switch to the consensus .5</p>
 ## ConoutRAW        1.00 1.00 0.00 0.00
 ## Consensus Reward 0.25 0.25 0.25 0.25
 ## Certainty        1.00 1.00 1.00 1.00
-## Agreement        1.00 1.00 1.00 1.00
-## RelativeAg       0.25 0.25 0.25 0.25
 ## NAs Filled       0.00 0.00 0.00 0.00
 ## ParticipationC   1.00 1.00 1.00 1.00
 ## Contract Bonus   0.25 0.25 0.25 0.25
@@ -1371,6 +1566,33 @@ Factory(Scenarios$Gaming)
 </code></pre>
 
 <pre><code>## $Original
+##           C1.1 C2.1 C3.0 C4.0 C0.5 C0.5 C0.5 C0.5 C0.5 C0.5 C0.5 C0.5
+## True         1    1    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Distort 1    1    0    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## True         1    1    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Distort 2    1    1    1    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Liar         0    0    1    1  0.0  1.0  0.0  1.0  0.0  1.0  0.0  1.0
+## Liar         0    0    1    1  1.0  0.0  1.0  0.0  1.0  0.0  1.0  0.0
+## True         1    1    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Distort 1    1    0    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## True         1    1    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Distort 2    1    1    1    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Liar         0    0    1    1  0.0  1.0  0.0  1.0  0.0  1.0  0.0  1.0
+## Liar         0    0    1    1  1.0  0.0  1.0  0.0  1.0  0.0  1.0  0.0
+## True         1    1    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Distort 1    1    0    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## True         1    1    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Distort 2    1    1    1    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Liar         0    0    1    1  0.0  1.0  0.0  1.0  0.0  1.0  0.0  1.0
+## Liar         0    0    1    1  1.0  0.0  1.0  0.0  1.0  0.0  1.0  0.0
+## True         1    1    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Distort 1    1    0    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## True         1    1    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Distort 2    1    1    1    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
+## Liar         0    0    1    1  0.0  1.0  0.0  1.0  0.0  1.0  0.0  1.0
+## Liar         0    0    1    1  1.0  0.0  1.0  0.0  1.0  0.0  1.0  0.0
+## 
+## $Filled
 ##           C1.1 C2.1 C3.0 C4.0 C0.5 C0.5 C0.5 C0.5 C0.5 C0.5 C0.5 C0.5
 ## True         1    1    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
 ## Distort 1    1    0    0    0  0.5  0.5  0.5  0.5  0.5  0.5  0.5  0.5
@@ -1450,28 +1672,24 @@ Factory(Scenarios$Gaming)
 ## Liar       0.03750
 ## 
 ## $Contracts
-##                      C1.1      C2.1     C3.0    C4.0    C0.5    C0.5
-## First Loading    -0.53954 -0.457056 0.457056 0.53954 0.00000 0.00000
-## ConoutRAW         0.70000  0.528238 0.471762 0.30000 0.50000 0.50000
-## Consensus Reward  0.43814  0.061860 0.061860 0.43814 0.00000 0.00000
-## Certainty         0.16000  0.003189 0.003189 0.16000 0.00000 0.00000
-## Agreement         0.51375  0.915730 0.915730 0.51375 0.92551 0.92551
-## RelativeAg        0.05006  0.089226 0.089226 0.05006 0.09018 0.09018
-## NAs Filled        0.00000  0.000000 0.000000 0.00000 0.00000 0.00000
-## ParticipationC    1.00000  1.000000 1.000000 1.00000 1.00000 1.00000
-## Contract Bonus    0.43814  0.061860 0.061860 0.43814 0.00000 0.00000
-## ConoutFinal       1.00000  0.500000 0.500000 0.00000 0.50000 0.50000
-##                     C0.5    C0.5    C0.5    C0.5    C0.5    C0.5
-## First Loading    0.00000 0.00000 0.00000 0.00000 0.00000 0.00000
-## ConoutRAW        0.50000 0.50000 0.50000 0.50000 0.50000 0.50000
-## Consensus Reward 0.00000 0.00000 0.00000 0.00000 0.00000 0.00000
-## Certainty        0.00000 0.00000 0.00000 0.00000 0.00000 0.00000
-## Agreement        0.92551 0.92551 0.92551 0.92551 0.92551 0.92551
-## RelativeAg       0.09018 0.09018 0.09018 0.09018 0.09018 0.09018
-## NAs Filled       0.00000 0.00000 0.00000 0.00000 0.00000 0.00000
-## ParticipationC   1.00000 1.00000 1.00000 1.00000 1.00000 1.00000
-## Contract Bonus   0.00000 0.00000 0.00000 0.00000 0.00000 0.00000
-## ConoutFinal      0.50000 0.50000 0.50000 0.50000 0.50000 0.50000
+##                     C1.1      C2.1     C3.0   C4.0 C0.5 C0.5 C0.5 C0.5
+## First Loading    -0.5395 -0.457056 0.457056 0.5395  0.0  0.0  0.0  0.0
+## ConoutRAW         0.7000  0.528238 0.471762 0.3000  0.5  0.5  0.5  0.5
+## Consensus Reward  0.4381  0.061860 0.061860 0.4381  0.0  0.0  0.0  0.0
+## Certainty         0.1600  0.003189 0.003189 0.1600  0.0  0.0  0.0  0.0
+## NAs Filled        0.0000  0.000000 0.000000 0.0000  0.0  0.0  0.0  0.0
+## ParticipationC    1.0000  1.000000 1.000000 1.0000  1.0  1.0  1.0  1.0
+## Contract Bonus    0.4381  0.061860 0.061860 0.4381  0.0  0.0  0.0  0.0
+## ConoutFinal       1.0000  0.500000 0.500000 0.0000  0.5  0.5  0.5  0.5
+##                  C0.5 C0.5 C0.5 C0.5
+## First Loading     0.0  0.0  0.0  0.0
+## ConoutRAW         0.5  0.5  0.5  0.5
+## Consensus Reward  0.0  0.0  0.0  0.0
+## Certainty         0.0  0.0  0.0  0.0
+## NAs Filled        0.0  0.0  0.0  0.0
+## ParticipationC    1.0  1.0  1.0  1.0
+## Contract Bonus    0.0  0.0  0.0  0.0
+## ConoutFinal       0.5  0.5  0.5  0.5
 </code></pre>
 
 <pre><code class="r">CompareIncentives(Scenarios$Gaming)
@@ -1530,21 +1748,30 @@ Factory(Scenarios$Missing1)
 ## Liar         0    0    1    1  1
 ## Liar         0    0    1    1  1
 ## 
+## $Filled
+##           C1.1 C2.1 C3.0 C4.0  C0
+## True         1    1    0    0 0.0
+## Distort 1    1    0    0    0 0.5
+## True         1    1    0    0 0.0
+## Distort 2    1    1    1    0 0.5
+## Liar         0    0    1    1 1.0
+## Liar         0    0    1    1 1.0
+## 
 ## $Agents
 ##           OldRep ThisRep SmoothRep NArow ParticipationR RelativePart
-## True      0.1667  0.2913    0.1791     0         1.0000       0.1813
-## Distort 1 0.1667  0.2087    0.1709     1         0.7574       0.1373
-## True      0.1667  0.2913    0.1791     0         1.0000       0.1813
-## Distort 2 0.1667  0.2087    0.1709     1         0.7574       0.1373
-## Liar      0.1667  0.0000    0.1500     0         1.0000       0.1813
-## Liar      0.1667  0.0000    0.1500     0         1.0000       0.1813
+## True      0.1667  0.2913    0.1791     0            1.0       0.1786
+## Distort 1 0.1667  0.2087    0.1709     1            0.8       0.1429
+## True      0.1667  0.2913    0.1791     0            1.0       0.1786
+## Distort 2 0.1667  0.2087    0.1709     1            0.8       0.1429
+## Liar      0.1667  0.0000    0.1500     0            1.0       0.1786
+## Liar      0.1667  0.0000    0.1500     0            1.0       0.1786
 ##           RowBonus
-## True        0.1793
-## Distort 1   0.1686
-## True        0.1793
-## Distort 2   0.1686
-## Liar        0.1521
-## Liar        0.1521
+## True        0.1791
+## Distort 1   0.1690
+## True        0.1791
+## Distort 2   0.1690
+## Liar        0.1520
+## Liar        0.1520
 ## 
 ## $Contracts
 ##                     C1.1      C2.1     C3.0   C4.0       C0
@@ -1552,11 +1779,9 @@ Factory(Scenarios$Missing1)
 ## ConoutRAW         0.7000  0.529131 0.470869 0.3000 0.470869
 ## Consensus Reward  0.4103  0.059770 0.059770 0.4103 0.059770
 ## Certainty         0.1600  0.003395 0.003395 0.1600 0.003395
-## Agreement         0.5138  0.915103 0.915103 0.5138 0.915103
-## RelativeAg        0.1362  0.242552 0.242552 0.1362 0.242552
 ## NAs Filled        0.0000  0.000000 0.000000 0.0000 2.000000
 ## ParticipationC    1.0000  1.000000 1.000000 1.0000 0.658263
-## Contract Bonus    0.3973  0.070096 0.070096 0.3973 0.065206
+## Contract Bonus    0.3970  0.070357 0.070357 0.3970 0.065343
 ## ConoutFinal       1.0000  0.500000 0.500000 0.0000 0.500000
 </code></pre>
 
@@ -1578,57 +1803,59 @@ Factory(Scenarios$Missing1)
 ## Liar         0    0    1    1  1  0  1
 ## Liar         0    0    1    1  1  0  1
 ## 
+## $Filled
+##           C1.1 C2.1 C3.0 C4.0  C0 C1 C1
+## True         1    1    0    0 0.0  1  1
+## Distort 1    1    0    0    0 0.5  1  1
+## True         1    1    0    0 0.0  1  1
+## Distort 2    1    1    1    0 0.5  1  0
+## Liar         0    0    1    1 1.0  0  1
+## Liar         0    0    1    1 1.0  0  1
+## True         1    1    0    0 0.0  1  1
+## Distort 1    1    0    0    0 0.5  1  1
+## True         1    1    0    0 0.0  1  1
+## Distort 2    1    1    1    0 0.5  1  0
+## Liar         0    0    1    1 1.0  0  1
+## Liar         0    0    1    1 1.0  0  1
+## 
 ## $Agents
 ##            OldRep ThisRep SmoothRep NArow ParticipationR RelativePart
-## True      0.08333  0.1398   0.08898     1         0.9586      0.08956
-## Distort 1 0.08333  0.1075   0.08575     2         0.7539      0.07044
-## True      0.08333  0.1398   0.08898     1         0.9586      0.08956
-## Distort 2 0.08333  0.1128   0.08628     2         0.6805      0.06358
-## Liar      0.08333  0.0000   0.07500     0         1.0000      0.09343
-## Liar      0.08333  0.0000   0.07500     0         1.0000      0.09343
-## True      0.08333  0.1398   0.08898     1         0.9586      0.08956
-## Distort 1 0.08333  0.1075   0.08575     2         0.7539      0.07044
-## True      0.08333  0.1398   0.08898     1         0.9586      0.08956
-## Distort 2 0.08333  0.1128   0.08628     2         0.6805      0.06358
-## Liar      0.08333  0.0000   0.07500     0         1.0000      0.09343
-## Liar      0.08333  0.0000   0.07500     0         1.0000      0.09343
+## True      0.08333  0.1398   0.08898     1         0.8571      0.08333
+## Distort 1 0.08333  0.1075   0.08575     2         0.7143      0.06944
+## True      0.08333  0.1398   0.08898     1         0.8571      0.08333
+## Distort 2 0.08333  0.1128   0.08628     2         0.7143      0.06944
+## Liar      0.08333  0.0000   0.07500     0         1.0000      0.09722
+## Liar      0.08333  0.0000   0.07500     0         1.0000      0.09722
+## True      0.08333  0.1398   0.08898     1         0.8571      0.08333
+## Distort 1 0.08333  0.1075   0.08575     2         0.7143      0.06944
+## True      0.08333  0.1398   0.08898     1         0.8571      0.08333
+## Distort 2 0.08333  0.1128   0.08628     2         0.7143      0.06944
+## Liar      0.08333  0.0000   0.07500     0         1.0000      0.09722
+## Liar      0.08333  0.0000   0.07500     0         1.0000      0.09722
 ##           RowBonus
-## True       0.08907
-## Distort 1  0.08356
-## True       0.08907
-## Distort 2  0.08304
-## Liar       0.07763
-## Liar       0.07763
-## True       0.08907
-## Distort 1  0.08356
-## True       0.08907
-## Distort 2  0.08304
-## Liar       0.07763
-## Liar       0.07763
+## True       0.08814
+## Distort 1  0.08332
+## True       0.08814
+## Distort 2  0.08377
+## Liar       0.07831
+## Liar       0.07831
+## True       0.08814
+## Distort 1  0.08332
+## True       0.08814
+## Distort 2  0.08377
+## Liar       0.07831
+## Liar       0.07831
 ## 
 ## $Contracts
-##                     C1.1      C2.1     C3.0   C4.0       C0      C1
-## First Loading    -0.4409 -0.376924 0.362934 0.4409 0.369929 -0.4409
-## ConoutRAW         0.7000  0.528494 0.472563 0.3000 0.472035  0.7000
-## Consensus Reward  0.1978  0.028175 0.027129 0.1978 0.027652  0.1978
-## Certainty         0.1600  0.003248 0.003011 0.1600 0.003128  0.1600
-## Agreement         0.5138  0.915552 0.916275 0.5138 0.915917  0.5138
-## RelativeAg        0.1148  0.204624 0.204786 0.1148 0.204706  0.1148
-## NAs Filled        0.0000  0.000000 0.000000 0.0000 4.000000  2.0000
-## ParticipationC    1.0000  1.000000 1.000000 1.0000 0.655931  0.8274
-## Contract Bonus    0.1935  0.048136 0.047239 0.1935 0.039435  0.1894
-## ConoutFinal       1.0000  0.500000 0.500000 0.0000 0.500000  1.0000
-##                       C1
-## First Loading    0.07800
-## ConoutRAW        0.82744
-## Consensus Reward 0.32377
-## Certainty        0.42886
-## Agreement        0.18532
-## RelativeAg       0.04142
-## NAs Filled       6.00000
-## ParticipationC   0.47256
-## Contract Bonus   0.28885
-## ConoutFinal      1.00000
+##                     C1.1      C2.1     C3.0   C4.0       C0      C1     C1
+## First Loading    -0.4409 -0.376924 0.362934 0.4409 0.369929 -0.4409 0.0780
+## ConoutRAW         0.7000  0.528494 0.472563 0.3000 0.472035  0.7000 0.8274
+## Consensus Reward  0.1978  0.028175 0.027129 0.1978 0.027652  0.1978 0.3238
+## Certainty         0.1600  0.003248 0.003011 0.1600 0.003128  0.1600 0.4289
+## NAs Filled        0.0000  0.000000 0.000000 0.0000 4.000000  2.0000 6.0000
+## ParticipationC    1.0000  1.000000 1.000000 1.0000 0.655931  0.8274 0.4726
+## Contract Bonus    0.1933  0.049015 0.048125 0.1933 0.039954  0.1890 0.2873
+## ConoutFinal       1.0000  0.500000 0.500000 0.0000 0.500000  1.0000 1.0000
 </code></pre>
 
 <pre><code class="r">Factory(Scenarios$Missing3)
@@ -1649,49 +1876,69 @@ Factory(Scenarios$Missing1)
 ## Liar        NA    0    1    1  1  0  1
 ## Liar         0   NA    1    1  1  0  1
 ## 
+## $Filled
+##           C1.1 C2.1 C3.0 C4.0  C0 C1 C1
+## True         1    1    0    0 0.0  1  1
+## Distort 1    1    0    0    0 0.5  1  1
+## True         1    1    0    0 0.0  1  1
+## Distort 2    1    1    1    0 0.5  1  0
+## Liar         1    0    1    1 1.0  0  1
+## Liar         0    1    1    1 1.0  0  1
+## True         1    1    0    0 0.0  1  1
+## Distort 1    1    0    0    0 0.5  1  1
+## True         1    1    0    0 0.0  1  1
+## Distort 2    1    1    1    0 0.5  1  0
+## Liar         1    0    1    1 1.0  0  1
+## Liar         0    1    1    1 1.0  0  1
+## 
 ## $Agents
 ##            OldRep  ThisRep SmoothRep NArow ParticipationR RelativePart
-## True      0.08333 0.138439   0.08884     1         0.9522      0.09447
-## Distort 1 0.08333 0.116097   0.08661     2         0.7124      0.07068
-## True      0.08333 0.138439   0.08884     1         0.9522      0.09447
-## Distort 2 0.08333 0.098602   0.08486     2         0.6244      0.06194
-## Liar      0.08333 0.008422   0.07584     1         0.9544      0.09469
-## Liar      0.08333 0.000000   0.07500     1         0.8442      0.08376
-## True      0.08333 0.138439   0.08884     1         0.9522      0.09447
-## Distort 1 0.08333 0.116097   0.08661     2         0.7124      0.07068
-## True      0.08333 0.138439   0.08884     1         0.9522      0.09447
-## Distort 2 0.08333 0.098602   0.08486     2         0.6244      0.06194
-## Liar      0.08333 0.008422   0.07584     1         0.9544      0.09469
-## Liar      0.08333 0.000000   0.07500     1         0.8442      0.08376
+## True      0.08333 0.138439   0.08884     1         0.8571      0.08824
+## Distort 1 0.08333 0.116097   0.08661     2         0.7143      0.07353
+## True      0.08333 0.138439   0.08884     1         0.8571      0.08824
+## Distort 2 0.08333 0.098602   0.08486     2         0.7143      0.07353
+## Liar      0.08333 0.008422   0.07584     1         0.8571      0.08824
+## Liar      0.08333 0.000000   0.07500     1         0.8571      0.08824
+## True      0.08333 0.138439   0.08884     1         0.8571      0.08824
+## Distort 1 0.08333 0.116097   0.08661     2         0.7143      0.07353
+## True      0.08333 0.138439   0.08884     1         0.8571      0.08824
+## Distort 2 0.08333 0.098602   0.08486     2         0.7143      0.07353
+## Liar      0.08333 0.008422   0.07584     1         0.8571      0.08824
+## Liar      0.08333 0.000000   0.07500     1         0.8571      0.08824
 ##           RowBonus
-## True       0.08991
-## Distort 1  0.08358
-## True       0.08991
-## Distort 2  0.08050
-## Liar       0.07943
-## Liar       0.07667
-## True       0.08991
-## Distort 1  0.08358
-## True       0.08991
-## Distort 2  0.08050
-## Liar       0.07943
-## Liar       0.07667
+## True       0.08873
+## Distort 1  0.08410
+## True       0.08873
+## Distort 2  0.08269
+## Liar       0.07822
+## Liar       0.07754
+## True       0.08873
+## Distort 1  0.08410
+## True       0.08873
+## Distort 2  0.08269
+## Liar       0.07822
+## Liar       0.07754
 ## 
 ## $Contracts
-##                      C1.1    C2.1     C3.0   C4.0       C0      C1      C1
-## First Loading    -0.26689 -0.1350 0.457899 0.5068 0.429883 -0.5068 0.04890
-## ConoutRAW         0.85000  0.6751 0.471405 0.3017 0.473154  0.6983 0.83028
-## Consensus Reward  0.26770  0.1339 0.021871 0.1517 0.020533  0.1517 0.25261
-## Certainty         0.49000  0.1226 0.003271 0.1573 0.002883  0.1573 0.43634
-## Agreement         0.17423  0.5955 0.915481 0.5193 0.916668  0.5193 0.18269
-## RelativeAg        0.04557  0.1558 0.239455 0.1358 0.239765  0.1358 0.04779
-## NAs Filled        2.00000  2.0000 0.000000 0.0000 4.000000  2.0000 6.00000
-## ParticipationC    0.84832  0.8500 1.000000 1.0000 0.657060  0.8303 0.47140
-## Contract Bonus    0.24527  0.1370 0.051376 0.1565 0.038745  0.1507 0.22037
-## ConoutFinal       1.00000  1.0000 0.500000 0.0000 0.500000  1.0000 1.00000
+##                     C1.1    C2.1     C3.0   C4.0       C0      C1     C1
+## First Loading    -0.2669 -0.1350 0.457899 0.5068 0.429883 -0.5068 0.0489
+## ConoutRAW         0.8500  0.6751 0.471405 0.3017 0.473154  0.6983 0.8303
+## Consensus Reward  0.2677  0.1339 0.021871 0.1517 0.020533  0.1517 0.2526
+## Certainty         0.4900  0.1226 0.003271 0.1573 0.002883  0.1573 0.4363
+## NAs Filled        2.0000  2.0000 0.000000 0.0000 4.000000  2.0000 6.0000
+## ParticipationC    0.8483  0.8500 1.000000 1.0000 0.657060  0.8303 0.4714
+## Contract Bonus    0.2451  0.1371 0.051588 0.1565 0.038877  0.1507 0.2201
+## ConoutFinal       1.0000  1.0000 0.500000 0.0000 0.500000  1.0000 1.0000
 </code></pre>
 
-<pre><code class="r">Factory(Scenarios$Missing4)
+<pre><code class="r">
+PlotJ(M = Scenarios$Missing3)
+</code></pre>
+
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfgAAAH4CAMAAACR9g9NAAABoVBMVEUAAAAAAC4AADoAAFIAAGYAOjoAOmYAOpAAUnMAUpEAZmYAZrYAtPAAu9wAv8QAwakuAAAuAC4uAFIuLnMuc68uvu4wwPAzw/M6AAA6ADo6AGY6Ojo6OmY6OpA6ZrY6kJA6kNtSAABSAC5SLi5SLnNSc69SkcxmAABmADpmAGZmOgBmOjpmOpBmZgBmZjpmZmZmZrZmtv9nZ2dqampzLgBzLi5zLlJzr8x6enp/f39/f5V/f6t/lcF/q9aNjY2QOgCQOjqQOmaQZgCQZpCQkGaQkLaQtpCQ27aQ2/+RUgCRzMyTk5OVf3+VlcGVweuX2dGgoKCoqKio6uKrf6urlZWrlcGrq6ur1v+vcy6vr3OvzMyzs7O2ZgC2Zjq2Zma2kJC225C22/+2/7a2//+33d68vLzBlX/BlZXBlavBwdbB6//C6OnGxsbMkVLMr3PMzJHMzK/MzMzM8vPQ0NDWq3/W///bkDrbtmbb25Db29vb/7bb///l5eXrwZXr1qvr///y8vL/tmb/1qv/25D/27b/68H//7b//9b//9v//+v///932kcUAAAACXBIWXMAAAsSAAALEgHS3X78AAAakUlEQVR4nO2djX8bR1rHF9eHz5i3tG7t5khxSrGT414Q5FoECe5BOZRCHC5AHIIKpQkBDmJbISe4M0qQRFR7/2pmZnf1MlqNdlbzzM7M/n6fRJZXo/1Z+9WzM7vzzEwUQ7VUVPUfAFUjgK+pAL6mAviaCuBrKoCvqQC+pgL4mgrgayqAr6kAvqYC+JoK4GsqgK+pAL6mAviaCuBrKsfA/8y7HfuqysCPDiKuRjy60cq2XRzuzRbqR1G6Zfh+a/aV9ScaZpMdt5nnVok/NzhVCL7BHvtrLRX49piRIfB8hxeHIF85eEaEg784jKKNc/6YMEl+5+GZ8WXgxTs4cHayWPts6mdaevj+Z+z9fbGPdNPoxo92o7XWeMfJl4ztQ7zA9z3cFacd/pOVz95XA1UOvsFgiBhsc/JJYGa/z0Z8Bp6XGh0weAd7jFfye9zdOB/ubrG6YYsXzTbxYnM7TtzZC12+D7bPtvjJy2Tvs3407MuJU/3w6hOxIeOT/Z4PXpzl+U8OqJv+zr5Bw92GeBP7n22a/q6krklEixeSP2Gyz7QCYe+zfCyqUMWNu7UWP/32k7PsXsYn+z0fvIhI9t3o8hf576KVGO3xZgA/l7Ny2aY58InxVnLOF1v535Huk32N0vdZPhZVqOKIj2MD4NNT8zT4dFMe+GRfKXiGfW9qH/U4yws5AX7Zqb69t/RUH8+AzzbJ4JPtbGt2qhf7kE719ZAT4Jc17lgg9vmrW+wVTnFLNM6yRt7FISvJGgtT4LNNMnixPWnUJa0+Tnq4mxTsbsXZ+yo5InblBPjxVVR39nIuA89+5TD45duProrLt8nlHCvGS7PXp8Bnm8ZXgNmOxQ0cfp138P3UgdXwX7FSw+TqLn1fDeTYLVtt9cvVyuOvXW3lMXh+Sp6711dQAO8xeHHxVfLKC+A1wP9Pea3y3gAcOjOig6mjheB7zeadOH7Z/MOfZFuqOWghOPgEfsCpHw9uv2b/0k3VHLQQHHwC33vII753FH/91z9lvzaZbP5ZYckn8C9ZxPeOe8fx5b/+NN1UTbSE4OATeIY8HhyNI56rmoMWgoNP4Aci4lHHG3HwCTxv1R+hVW/GwSvw86rmoIXgAPB0ctoB4OnktAPA08lpB4Cnk9MOAE8npx08B/+/5bXKewNw8Bx8NdESggPA08lpB4Cnk9MOAE8npx0Ank5OOwA8nZx2AHg6Oe3gGfgeumUNOfgFftA8ipGIYcTBK/Bv7r06QrKlGfkEnvEeHMVItjTi4BP4Ho9xJFuacfAJfMyTbFHHm3HwDzxa9UYcPAMvq5qDFoIDwNPJaQdG+24URZsAb15OO3TObm0z4o82Ad64nHbonH70mBE/+/hzgDctpx1YxO8z4ifvPAZ403LaodM5vb7dObnyiZ+n+moSFUNwQKueTk47dDrPxRy5+wBvXE47dE4/5Gf5k7fRuDMupx3QqqeT0w5ZxKNVb15OO6COp5PTDmjV08lpB5/AXz5rNm+/RresEQefwGNmS4MOPoHn6h0j2dKIPAPPgh7JlkYc/AIvJjVFsqUJB5/AXz47Zo+o4404+AT+pUivVrXq39XQjkZZm1h+hUiSjU/gcyR9GoAHeIAHeIAHeIDPBPAAD/AAX63KJ1u+p6EdjbI2UyGpwEs2noOXvsaI+MWSbABeD/xTDb3QKAvwMcAD/HIBPMADPMATgr+voQcaZQE+BniAz1el3bIATyg1eFUiBsAHDB7JlkbkIXgkW5pw8BA8ki1NOPgHfqaOh0KSRqseCkka1/FQSAL4mgrDpC04eNW46zWbdzB7tRkHn8BjmLRBB5/A9x7yiA/9zt0OkSQbn8CLsbLHod+5o+9vEPIJPEMeD4Jfkwbg5zQQER96HQ/w8+rxUdKht+oBvoisY6F3APgiso6F3gHgi8g6FnoHgC8i61joHQC+iKxjoXcA+CIqN4x1hbGs9A6WRvx6Dt56PNI7IOKLyDoWegeALyLrWOgdAL6IrGOhdwD4IrKOhd4B4IvIOhZ6B4AvIutY6B0AvoisY6F3APg89dAtW0vwg+ZR8PPVA/y83tx7dYRky/olWzLeg6Pgh0kj4ufUEytUINmyduBjnmSLOr6u4NGqryN4Wdax0DvYA383iqJNgDcvt8Gf3dpmxB9tArxxuQ3+9KPHjPjZx58DvGm5Df7s1j4jfvLOY4A3LbfBd06vb3dOrnzi56neeiokvQOSLYvIejzSO1iLeICnkgdr0jzfBnjz8gD82Q88reOtY6F3sAX+9HrE9RYu54zLbfBL6vjuxvn4+eigYQDrcgE8wC+TdSz0Du6A768/YcgvDqNv7KaPcTuK9syBlgXwLoHvrj8Z7k4eKaN/EfjLZ83m7dehd8s6B37jfPzY5s1BupCv98yWLoBvb8VtBn6tNR3r/HGq4ieQ6lTfO1YlW1IdNMIPOydLn0EJfrgbrbVYm25Su7PHXxL1fUTIXpWBc0eZbEl10EqFrscRnyv6tv1i8GJSU0WypaWDVlAhgWfnAMpYT7S4cXccq9eds3TQCiok8Fa0cBJjkV6tatVbOmgF5S/4X5NFxnpG5a/jLR20ggJ4TQG8hc8A8CUOWkEBvKbqDf6phl5olJVsAB7gfQQvZRBSgS+VNVky2fLfNfRCo6xk4zl46WtMBb5U6IYV8fwOTtSIRzefiBL/OHUzJ32evQTw5cDf19ADjbKSjTb4DxjaG620wOg7U2kayfN+tA7wiYIDH3f3WFj3WeS3oy2elLEVd7+1/l32I44v/uzihwCfKDzwfQ7+i1b8MxblfYa73ehujaMf4DOFB77bYOBZbb/HYHcb/IvQ3QP4OQUHnlEXLbjhtZ+PI94N8JZaxAUVFvhxq57V7Y3RwcZ5Uscz8AdJfy3AZwoKvA0tAa/olgX4gMGrEjEAPmDwoc9saUlK8L8qy87ftAR84DNbWnLwEHzgM1tacvAAfF8M5x2n9s7U8RCJXADfF3eC44vDMfrpVj1EIgfAT3UD/cOq9wegonIAPFSFXAE/Opiq42dUTcMoBAfdxt2yRAwTw+rmwHcbyY3gXrN5J/jZqy05aINfkoiR9NmYAy+8UvD1GCZtyaEMeFUiRhqgxsDzU8heeqrvPeQRjzt3RlQKvDIRQwT9SpJP9d30KyXGyh7jzp0Rh3IRr0rEaK/KXb6Oj9bZ2YW3GxjyeBD8mjSWHErV8YpEjIvD1UfPy9fx/T3mdTWp43uo4804lG/V5ydimJgeJw+8UI+Pkkar3oiD8/fqxal+YdFqDloIDs6DV6uagxaCg+vgR787fpp3r76agxaCg+vgc3rnplXNQQvBQQl+Lr+cCvWs1P3xM6rmoIXg4AF4lcqNX15hEHMwDp6DryZaQnAAeDo57QDwdHLaAeDp5LSDLvjhNX5HfvVZL1SSwHc3zrto1Zt2KAeeVrPgRzda7B/vpMlRNQctBIfyEZ8lYJiPfQn8zScs5gHesENp8MMP4otPW92VO9+Xgo+70Vqrj1O9YYfyEc/q3bVWl2KBEkXjroduWUMOpcEz5Dzi7YIfNI+Uw6QtHbQQHLTB80SMrSTzau17DRvgLw6jjZ+LxN43914dIdnSjBjtuwzlprvX8ReHe+w0098457wHRxgmbcahc3aLryT9aNNZ8Pzscu2ctyp6YoUKJFsaceicfvSYET/7OG9RYSfAJxGfrng2QB1vyIFF/D4jfvLOY1fBi1FZ2bCsAVr1hhw6ndPr252TK7nrx/+yLGLiqXCv3oKDslXvBPikX2BB70A1By0EB9fB82FzQvlDcKs5aCE4JMCfb7sKfklPYDUHjdThXQ3taJSVbBLgZz9AHW9eboM/vS7OpG/lXc65AX66VS+rmkRFUof3NLSjUVaycb2OF9fxscjGyCtqPR7pHWxFvCZ4VZK7KdW7Ve8oeOq0Ky5EvA3wyS1bXfDdb61/+UEcf9HiiTime+g06njrWOgdbIEvF/HdLTFFwhctPi/CqnPeLAGvknUs9A6Og99LwXcNTIQgC+Ctgde5gTMGf+18dKPVJ8jEmL1zt9ZaWBDgVwWvcwMnA8+q3vXviTredCNfbtxFizM6rWOhd7AF3v0bOOPVKy+fNZu3X4feLWsLvPM3cIRGB+t1mdkS4CcS2BP1jkNPttwhkmSjBF+R5ur4yWgdFvShJ1u6EPEVaXGrXkxqGniyJcDP6fLZcaxed44eC70DwM/ppUivDr1VP5fhakiSjU/gc2QdC70DwBeRdSz0DgAvNDpQTWUL8MGCXyLrWOgdAF4IEV9T8EtkPRWS3oEKvGTjAfjJ+Ph5WY9Hegcq8JKN++An4+NzVM1BK6hy4J9q6IVGWcnGffCT8fE5kj4NwAcEfmZ8vCzp0wB8QOB1smwBPiTwKkmfJgTw9zX0QKOsZAPwAO8o+GQ9uwWSPg3AGwLPZ7UrmT+9wggbOeL5XzGVaKvolgV4M+CHuw3xv4SG77f6yox4hfJO9f3xjVtVIgbAmwGfXUOJiar769+N1p/wJvZWGs/TWxiY0UEjfZWD3xXx3s1KbyVLRor3TUoVAz8b8aEnW1qSEnw7AS+g7rEAZtHPIvn//inuCszTWxLwyXOhrlgFeq3FyyXvjxrp+6ZK5Updx4eebGnJoUjE8x/trQQtj14RuCx0p7dMP0/fzYI+2UH6/rVWtuRwW7le7JJWfejJlpYcitTxacQmaHkINhKg01uS6E+eiy9Ldk64ONwbnzEmo9zTUsvBj25+lcx7lV/HQzRKW/Xt2Vp84zx5nN4yOoi+sZs+5+9Mn3XFY/J+Bn763Ytdl1zHT7fqoZCkcQMHCklzS5PMnOpnVE39GIKDB3fubvBpN8TiN71m8w4mMTbjoAT/n7LooXPN9ccn/2oyWtaSgxr8f0iywl3uj/+0xf7x5cd6D3nE4waOEbkPPmbM++LiQgyZPMYNHCMOHoAfiyGPB1iaxIyDT+AHIuJRxxtxcB38eL56fjnX44Nl0ao34qANvh2lva3Jk+zR5MxXORHfxRKjhh10wfc30hT35En6b8voDLeqOXAA3pCDLvjuXso4ecKHOoiuckrw3cW5PNUctBActME34osfCvDJk37S3dI2Oa2p3B+v6MKt5qCF4LBixPPJjJOV3Q2uMjsDvq/8SlVz0EJwWLGOT/DzCW2JwM+06gHenEO5Vv3oO+fJE9613kg77EnAL5H1QczBOLh+Hb9E1URLCA6ug6/fjBiWHFwHv0TVHLQQHFwHj4gnclCC/2dZFJjnhYi34KAG//eSjPJdKIC34ADwdHLawTPwPXTLGnJwHfzsnbtB8yj4acstObgOnqktlhjldwbf3Ht1hGRLM9IGn5uIYfRW/cJFhRnvwRFGy5pxYLTvshPpZlHwuYkYy/rQVgI/WVS4JxYqQLKlEYfO2S2+yuSjzYLg8xMxhtf+iwx8Mt1Z2gc0QB1vyCFdTfrs47wFB/PA5yVipD2zROCnNUCr3pADi/h9RvzkncelIj5JxDC8sjCu4y04dDqn17c7J1dy15ZdXsePvweEEV+z2astOZRr1cuJGJTgdWavtnTQQnDonH7Igl08OHodrzN7taWDFoJD5/S3ePVeuI63ofKzV1s6aCE4sFb93/22RqvehsrPXm3poIXgwC/n2EW8wxGvVDWJiiE4iOv451G0n1fH/1iWUb4Lhcs5Cw7KVv2P/0qSUb4LVe+8ehcWFXYA/BJZx0LvYAt8cssW4AnkNnj3I75m89wBfKqpee7mZR0LvYNV8M+3HQY/nucuR9ax0DtYBX/2g9xbtnngF02FUnY5iqXgJ/PcXT5rNm+/Dr1b1hb40+uiCn0r785dDvjcDBwGxhj1OfCTee7qMbOlLfCadXxuBs7od3ZtDZPuHYeebLlDJMlGG3xeBg5fKahrbtorVQbOneCTLf2I+MlUKAY75CXwYjGbpAkhJjUNPNnSUfCLp0KhiviRSL5JGnfHsXr5MXos9A6Ogl84FQphBg7/SvFv20uRXo1WfTXgLUg61Yt+mgWD5K1joXcA+CKyjoXeAeCLyDoWegcXwP+FLKN8F0rupGFtyEWTJFvHQu/gBPg/lkQDWtZcq579Sy8aZUmfJoRFhS19Bg/A33zCYh7gDX8G98HHXXbd2F9wqpcyCKkOms1USEufwQPwKlUTLQWFiNcUwFv4DB6A7xdPvbJ00AoqLPC5iRhdwtmrlSuOV3PQCioo8IvWpInbZJ00qkVPqjloBRUU+NxEjO73Keerbyv6f6RPc19DDzTKliJYEvxTDb3QKCvZaIPPS8Rob1F2yx4Ur+MBng587lQoDcpEDFmKblmAJwOfn4hBGfGyVIkYAE8GPj8Ro0uWiJENmpw0IUJPtrQkD67juZJZDoVCT7a05OAJ+JhdPqTPQk+2tOTgC/jJ1fxMHQ+RyCHwk4ifadVDJGrKsmOrruMhejX/QJIdW3WrHqKXA+CXqJqGUQgOysada+B7zeYdzF5txsEn8PUYJm3JwSfwvYc84nHnzoi0weclYliar16MlT3GnTsjDrrgF6xJE1/8af5ksybBM+TxAGvSmHHQBZ+/Jk0cf2FwMhRVHd9DHW/GQRt8XiIGi3+T19mqVj3WpDHksGLEZzNimAx4XMfbcFixjk+/B7x/HuC9cijXqpcTMYYfGOQO8DYcfLqOz1E1By0EB4Cnk9MOAE8npx08B19u/PIKg5iDcVCC/31ZRvkuFCLegoMa/O9JMsp3oQDeggPA08lpB4Cnk9MOAE8npx0Ank5OOwA8nZx20Aa/YE0ag0vSqMD30C1ryEEXfP5UKNlGavCD5lHw89VbctAFn5uBM87DIQb/5t6rIyRbmpE2+NwMnP6i9d1LaRF4xntwhGHSZhwY7btRFG2WjPh0KpTxyjSk4HtihQokWxpx6Jzd4qtMPtosV8en+PfUk5IZAh/zJFvU8WYc0tWkzz7OW3BwYateysBJ83DsgEer3ogDi/h9Rvzknce4jjctpx06ndPr252TK7lrywL8SnLaAXfu6OS0AzvLv/155/TD3IivSABvwSFt1uXX8RUJ4C04iFb9o/38Vn1FAngLDjzi2aV8clHnH/hqEhVDcGBn+V+Pvnkr2kcdb1xOOyhb9RUJ4C04ADydnHZIb9kCPIGcdkDE08lph07nuZg5Eo0783LaIb1px2/fAbxhOe2g7JatSIvAXz5rNm+/RresEYcs4n24ZYuZLQ06+FbH945VyZY7RCL8sHOiWnBQsvGsVc+CXpVs+a6GdjTK2oxHKvCSjV/gxaSmimRLgA8S/OWz41i97hzABwn+pUivVrXqAT5I8DmSPg3AAzzAAzzAAzzAZwJ4gPcRvJRI9p6GdjTK2syIowIv2XgOXvoaI+IXS7IBeIAHeICvVgAP8MskfRqAB3iArxP4+xp6oFG2FMGS4J9q6IVGWckG4AHeF/CKblmADxi8KhED4AMGj5ktjchD8JjZ0oSDh+Axs6UJB//Az9TxUEjSaNVDIUnjOh4KSQBfU2GYtAUHrxp3vWbzDmavNuPgE3gMkzbo4BP43kMe8bhzZ0Q+gRdjZY9x586Ig0/gGfJ4gDVpzDj4BH4gIh51vBEHn8DzVj3WpDHk4BX4eVVz0EJwAHg6Oe0A8HRy2gHg6eS0A8DTyWkHz8GXG7+8wiDmYBw8B19NtITgAPB0ctoB4OnktAPA08lpB4Cnk9MOAE8npx0Ank5OOwA8nZx28Ax8D92yhhz8Aj9oHimHSVs6aCE4eAX+zb1XR0i2NCNG+24URZs+gGe8B0cYJm3GoXN2a5sRf7TpAfieWKECyZZGHHxacDDmSbao4804sIjnS855seBgLMCjVW/EodM5vb7dObnyiQen+hxVc9BCcPCqVT+vag5aCA6M9vNf+ATgKeS0Awf/zVv7AE8gpx04+M3O3X2ANy+nHRLwnbvbfoKvJlExBAfWqBfLiL/lx3W8rGqiJQSHNOJRxxPIaQdcztHJaYf0li3AE8hpB0Q8nZx2YFW8aNztA7xxOe3QOf2Q37c7eTuIVn0IixFZcvCsW1aW9GkAvrCyiPehW/byWbN5+7WqWxbgC8unOn75zJYAX1i+tep7x6pkyx0iEX7YquQZeBb0qmRLRHxh+QVeTGqqSLYE+MLyCfzls+NYve4cwBeWT+BfivTq0Fv1WFS4iKRPA/AAD/AAD/AAD/CZAB7gfQQvZRC+p6EdjbI2UyGpwEs2noOXvsaI+MWSbMIC/1RDLzTKliII8LoCeIBfJunTADzAAzzAA3zw4O9r6IFG2VIEAV5XAA/weVJ0ywJ8wOBViRgAHzB4zGxpRB6Cx8yWJhw8BI+ZLU04+Ad+po5fQfTVRAgOVqXRql9BIWCpF3hDCgELwJdQCFgAHgpBAF9TAXxNBfA1FcDXVDbAG7oZsGTnL5uUNlN3MMOQBfCmbv+pd375Lz8hskh8mn8E8JqaueFPtvOv/+Yvm3eITNjX6t8mnVVhyAb46S4+sp0PWET2jolcmABeW3Yinouvm0UlgNeWnTqeQ0fEF1cYrfqv/5bPxdgkDHiAh8IQwNdUAF9TAXxN5Sr4fhRFG+fSxuHVJ3MFs21d9oaGsiQ0LUfBd9cZuLZMXgG+y8qODvZUJaFpuQl+dKPFHi8OGwxmxL4Dw2t/wuKZP//yN769/mS4K6Kb/b725+L1eHSTg2a4OfHh1a/4Vv5yK93BxaefRdEeO43sxemWustN8P1xrLf3+C/D3eQHA7vbEF8L9pR/L/ob/y1iO3kD25KAfzJ++TzZwcXhVjzc3RJnAralu1Xhh3NDjoLPwPBIZpwnOLNzOHsheZo8pm9oN+SS6Q4uPm3F/D97yr82yQmi1nIT/PBaGvGcHgMm42xH7GydFJoGPxPxk5fZDqbBH7Bm4Fqrqo/mitwEP67jcyN+dNCIx9+BSWBP1fHKiEe0c7kJftKqb2eV+xRO8f/9Fq/Eh1e/TFv1609Eq55/ZdjztI5nP9I6fgI+3WXVn7BqOQp+fB2ftuoT3BeH64Izu2b/xW+LFv8aw5800fvpdTx77Tdv8pJSq34CPtled7kKHiIWwNdUAF9TAXxNBfA1FcDXVABfUwF8TQXwNRXA11T/D2V25sUD6JWAAAAAAElFTkSuQmCC" alt="plot of chunk MissingValues"/> </p>
+
+<pre><code class="r">
+Factory(Scenarios$Missing4)
 </code></pre>
 
 <pre><code>## $Original
@@ -1707,53 +1954,53 @@ Factory(Scenarios$Missing1)
 ## True         1    1    0    0  0  1 NA
 ## Distort 2    1    1    1    0 NA NA  0
 ## 
+## $Filled
+##           C1.1 C2.1 C3.0 C4.0 C0 C1  C1
+## True         1    1    0    0  0  1 0.5
+## Distort 1    1    1    0    0  0  1 0.5
+## True         1    1    0    0  0  1 0.5
+## Distort 2    1    1    1    0  0  1 0.0
+## Liar         0    0    0    0  0  1 1.0
+## Liar         1    1    0    0  1  0 1.0
+## True         1    1    0    0  0  1 0.5
+## Distort 1    1    1    0    0  0  1 0.5
+## True         1    1    0    0  0  1 0.5
+## Distort 2    1    1    1    0  0  1 0.0
+## 
 ## $Agents
 ##           OldRep   ThisRep SmoothRep NArow ParticipationR RelativePart
-## True         0.1 1.000e-01      0.10     1         0.7224      0.11624
-## Distort 1    0.1 1.000e-01      0.10     4         0.4712      0.07583
-## True         0.1 1.000e-01      0.10     1         0.7224      0.11624
-## Distort 2    0.1 2.000e-01      0.11     2         0.8304      0.13363
-## Liar         0.1 2.564e-17      0.09     4         0.4473      0.07197
-## Liar         0.1 0.000e+00      0.09     4         0.4473      0.07197
-## True         0.1 1.000e-01      0.10     3         0.5527      0.08895
-## Distort 1    0.1 1.000e-01      0.10     4         0.4679      0.07530
-## True         0.1 1.000e-01      0.10     1         0.7224      0.11624
-## Distort 2    0.1 2.000e-01      0.11     2         0.8304      0.13363
+## True         0.1 1.000e-01      0.10     1         0.8571      0.13636
+## Distort 1    0.1 1.000e-01      0.10     4         0.4286      0.06818
+## True         0.1 1.000e-01      0.10     1         0.8571      0.13636
+## Distort 2    0.1 2.000e-01      0.11     2         0.7143      0.11364
+## Liar         0.1 2.564e-17      0.09     4         0.4286      0.06818
+## Liar         0.1 0.000e+00      0.09     4         0.4286      0.06818
+## True         0.1 1.000e-01      0.10     3         0.5714      0.09091
+## Distort 1    0.1 1.000e-01      0.10     4         0.4286      0.06818
+## True         0.1 1.000e-01      0.10     1         0.8571      0.13636
+## Distort 2    0.1 2.000e-01      0.11     2         0.7143      0.11364
 ##           RowBonus
-## True       0.10603
-## Distort 1  0.09102
-## True       0.10603
-## Distort 2  0.11878
-## Liar       0.08330
-## Liar       0.08330
-## True       0.09589
-## Distort 1  0.09083
-## True       0.10603
-## Distort 2  0.11878
+## True       0.11330
+## Distort 1  0.08836
+## True       0.11330
+## Distort 2  0.11133
+## Liar       0.08202
+## Liar       0.08202
+## True       0.09668
+## Distort 1  0.08836
+## True       0.11330
+## Distort 2  0.11133
 ## 
 ## $Contracts
-##                      C1.1     C2.1     C3.0   C4.0      C0       C1
-## First Loading    -0.28868 -0.28868 -0.57735 0.0000 0.28868 -0.28868
-## ConoutRAW         0.91000  0.91000  0.22000 0.0000 0.09000  0.91000
-## Consensus Reward  0.16803  0.16803  0.11475 0.2049 0.16803  0.16803
-## Certainty         0.67240  0.67240  0.31360 1.0000 0.67240  0.67240
-## Agreement         0.28120  0.28120  0.27031 1.0000 0.28120  0.28120
-## RelativeAg        0.08481  0.08481  0.08152 0.3016 0.08481  0.08481
-## NAs Filled        3.00000  4.00000  3.00000 2.0000 5.00000  3.00000
-## ParticipationC    0.71000  0.61000  0.72000 0.8200 0.49000  0.69000
-## Contract Bonus    0.16502  0.15665  0.13236 0.1974 0.14661  0.16334
-## ConoutFinal       1.00000  1.00000  0.00000 0.0000 0.00000  1.00000
-##                        C1
-## First Loading    0.577350
-## ConoutRAW        0.480000
-## Consensus Reward 0.008197
-## Certainty        0.001600
-## Agreement        0.920598
-## RelativeAg       0.277649
-## NAs Filled       6.000000
-## ParticipationC   0.400000
-## Contract Bonus   0.038614
-## ConoutFinal      0.500000
+##                     C1.1    C2.1    C3.0   C4.0     C0      C1       C1
+## First Loading    -0.2887 -0.2887 -0.5774 0.0000 0.2887 -0.2887 0.577350
+## ConoutRAW         0.9100  0.9100  0.2200 0.0000 0.0900  0.9100 0.480000
+## Consensus Reward  0.1680  0.1680  0.1148 0.2049 0.1680  0.1680 0.008197
+## Certainty         0.6724  0.6724  0.3136 1.0000 0.6724  0.6724 0.001600
+## NAs Filled        3.0000  4.0000  3.0000 2.0000 5.0000  3.0000 6.000000
+## ParticipationC    0.7100  0.6100  0.7200 0.8200 0.4900  0.6900 0.400000
+## Contract Bonus    0.1651  0.1568  0.1321 0.1975 0.1469  0.1634 0.038146
+## ConoutFinal       1.0000  1.0000  0.0000 0.0000 0.0000  1.0000 0.500000
 </code></pre>
 
 <pre><code class="r">Factory(Scenarios$Missing5)
@@ -1774,57 +2021,68 @@ Factory(Scenarios$Missing1)
 ## Liar       0   NA   NA   NA   NA   NA    0    1    1
 ## Liar       0    0   NA   NA   NA   NA   NA    1    1
 ## 
+## $Filled
+##               C1.1 C2.1 C3.0 C4.0 C1.1 C2.1 C3.0 C4.0
+## True      0.5    0  0.5  0.5    0    1  1.0    0    0
+## Distort 1 1.0    0  0.5  0.5    0    1  0.0    0    0
+## True      1.0    1  0.5  0.5    0    1  0.5    0    0
+## Distort 2 1.0    1  1.0  0.5    0    1  0.5    0    0
+## Liar      0.0    0  0.0  1.0    0    1  0.5    0    0
+## Liar      0.5    0  0.0  1.0    1    1  0.5    0    0
+## True      0.5    0  1.0  0.0    0    1  0.5    0    0
+## Distort 1 0.5    0  0.5  0.0    0    1  0.0    0    0
+## True      0.5    0  0.5  0.5    0    1  1.0    0    0
+## Distort 2 0.5    0  0.5  0.5    0    1  1.0    1    0
+## Liar      0.0    0  0.5  0.5    0    1  0.0    1    1
+## Liar      0.0    0  0.5  0.5    0    1  0.5    1    1
+## 
 ## $Agents
 ##            OldRep  ThisRep SmoothRep NArow ParticipationR RelativePart
-## True      0.08333 0.098100   0.08481     5         0.4232      0.08278
-## Distort 1 0.08333 0.109330   0.08593     5         0.4095      0.08010
-## True      0.08333 0.135194   0.08852     5         0.2799      0.05474
-## Distort 2 0.08333 0.139279   0.08893     5         0.3904      0.07637
-## Liar      0.08333 0.073103   0.08231     5         0.5230      0.10230
-## Liar      0.08333 0.091409   0.08414     5         0.4140      0.08098
-## True      0.08333 0.101190   0.08512     5         0.5568      0.10891
-## Distort 1 0.08333 0.094435   0.08444     5         0.5568      0.10892
-## True      0.08333 0.098100   0.08481     5         0.4463      0.08728
-## Distort 2 0.08333 0.057191   0.08072     5         0.4232      0.08278
-## Liar      0.08333 0.000000   0.07500     5         0.4095      0.08010
-## Liar      0.08333 0.002669   0.07527     5         0.2799      0.05474
+## True      0.08333 0.098100   0.08481     5         0.4444      0.08333
+## Distort 1 0.08333 0.109330   0.08593     5         0.4444      0.08333
+## True      0.08333 0.135194   0.08852     5         0.4444      0.08333
+## Distort 2 0.08333 0.139279   0.08893     5         0.4444      0.08333
+## Liar      0.08333 0.073103   0.08231     5         0.4444      0.08333
+## Liar      0.08333 0.091409   0.08414     5         0.4444      0.08333
+## True      0.08333 0.101190   0.08512     5         0.4444      0.08333
+## Distort 1 0.08333 0.094435   0.08444     5         0.4444      0.08333
+## True      0.08333 0.098100   0.08481     5         0.4444      0.08333
+## Distort 2 0.08333 0.057191   0.08072     5         0.4444      0.08333
+## Liar      0.08333 0.000000   0.07500     5         0.4444      0.08333
+## Liar      0.08333 0.002669   0.07527     5         0.4444      0.08333
 ##           RowBonus
-## True       0.08368
-## Distort 1  0.08269
-## True       0.06975
-## Distort 2  0.08195
-## Liar       0.09341
-## Liar       0.08238
-## True       0.09834
-## Distort 1  0.09804
-## True       0.08618
-## Distort 2  0.08186
-## Liar       0.07784
-## Liar       0.06386
+## True       0.08399
+## Distort 1  0.08449
+## True       0.08564
+## Distort 2  0.08582
+## Liar       0.08288
+## Liar       0.08369
+## True       0.08413
+## Distort 1  0.08383
+## True       0.08399
+## Distort 2  0.08217
+## Liar       0.07963
+## Liar       0.07975
 ## 
 ## $Contracts
-##                                 C1.1       C2.1      C3.0     C4.0   C1.1
-## First Loading    -0.4852066 -0.33963 -1.196e-01 4.901e-02 -0.02544 0.0000
-## ConoutRAW         0.5154015  0.17745  5.038e-01 4.984e-01  0.08414 1.0000
-## Consensus Reward  0.0081906  0.17153  2.020e-03 8.273e-04  0.22116 0.2659
-## Certainty         0.0009488  0.41616  5.769e-05 9.679e-06  0.69176 1.0000
-## Agreement         0.9225968  0.19057  9.253e-01 9.255e-01  0.30486 1.0000
-## RelativeAg        0.1627957  0.03363  1.633e-01 1.633e-01  0.05379 0.1765
-## NAs Filled        6.0000000  7.00000  8.000e+00 8.000e+00  8.00000 7.0000
-## ParticipationC    0.4959575  0.41917  3.405e-01 3.360e-01  0.33851 0.4199
-## Contract Bonus    0.0725232  0.13446  4.819e-02 4.704e-02  0.14531 0.1765
-## ConoutFinal       0.5000000  0.00000  5.000e-01 5.000e-01  0.00000 1.0000
-##                        C2.1    C3.0    C4.0
-## First Loading    -7.817e-02 0.59901 0.51666
-## ConoutRAW         5.025e-01 0.23099 0.15027
-## Consensus Reward  1.320e-03 0.14306 0.18599
-## Certainty         2.463e-05 0.28947 0.48925
-## Agreement         9.254e-01 0.29870 0.17422
-## RelativeAg        1.633e-01 0.05271 0.03074
-## NAs Filled        6.000e+00 5.00000 5.00000
-## ParticipationC    4.957e-01 0.57506 0.57918
-## Contract Bonus    6.944e-02 0.14345 0.16310
-## ConoutFinal       5.000e-01 0.00000 0.00000
+##                                C1.1       C2.1      C3.0     C4.0   C1.1
+## First Loading    -0.4852066 -0.3396 -1.196e-01 4.901e-02 -0.02544 0.0000
+## ConoutRAW         0.5154015  0.1774  5.038e-01 4.984e-01  0.08414 1.0000
+## Consensus Reward  0.0081906  0.1715  2.020e-03 8.273e-04  0.22116 0.2659
+## Certainty         0.0009488  0.4162  5.769e-05 9.679e-06  0.69176 1.0000
+## NAs Filled        6.0000000  7.0000  8.000e+00 8.000e+00  8.00000 7.0000
+## ParticipationC    0.4959575  0.4192  3.405e-01 3.360e-01  0.33851 0.4199
+## Contract Bonus    0.0725232  0.1345  4.819e-02 4.704e-02  0.14531 0.1765
+## ConoutFinal       0.5000000  0.0000  5.000e-01 5.000e-01  0.00000 1.0000
+##                        C2.1   C3.0   C4.0
+## First Loading    -7.817e-02 0.5990 0.5167
+## ConoutRAW         5.025e-01 0.2310 0.1503
+## Consensus Reward  1.320e-03 0.1431 0.1860
+## Certainty         2.463e-05 0.2895 0.4893
+## NAs Filled        6.000e+00 5.0000 5.0000
+## ParticipationC    4.957e-01 0.5751 0.5792
+## Contract Bonus    6.944e-02 0.1435 0.1631
+## ConoutFinal       5.000e-01 0.0000 0.0000
 </code></pre>
 
 <pre><code class="r"># Works
@@ -1854,80 +2112,95 @@ Factory(Scenarios$Riven)
 ## Liar        NA   NA   NA   NA   NA   NA   NA   NA    0    0    1    1
 ## Liar        NA   NA   NA   NA   NA   NA   NA   NA    0    0    1    1
 ## 
+## $Filled
+##           C1.1 C2.1 C3.0 C4.0 C1.1 C2.1 C3.0 C4.0 C1.1 C2.1 C3.0 C4.0
+## True         1  1.0  0.0    0    1  0.5  0.5    0    1  0.5  0.5    0
+## Distort 1    1  0.0  0.0    0    1  0.5  0.5    0    1  0.5  0.5    0
+## True         1  1.0  0.0    0    1  0.5  0.5    0    1  0.5  0.5    0
+## Distort 2    1  1.0  1.0    0    1  0.5  0.5    0    1  0.5  0.5    0
+## Liar         0  0.0  1.0    1    1  0.5  0.5    0    1  0.5  0.5    0
+## Liar         0  0.0  1.0    1    1  0.5  0.5    0    1  0.5  0.5    0
+## True         1  0.5  0.5    0    1  1.0  0.0    0    1  0.5  0.5    0
+## Distort 1    1  0.5  0.5    0    1  0.0  0.0    0    1  0.5  0.5    0
+## True         1  0.5  0.5    0    1  1.0  0.0    0    1  0.5  0.5    0
+## Distort 2    1  0.5  0.5    0    1  1.0  1.0    0    1  0.5  0.5    0
+## Liar         1  0.5  0.5    0    0  0.0  1.0    1    1  0.5  0.5    0
+## Liar         1  0.5  0.5    0    0  0.0  1.0    1    1  0.5  0.5    0
+## True         1  0.5  0.5    0    1  0.5  0.5    0    1  1.0  0.0    0
+## Distort 1    1  0.5  0.5    0    1  0.5  0.5    0    1  0.0  0.0    0
+## True         1  0.5  0.5    0    1  0.5  0.5    0    1  1.0  0.0    0
+## Distort 2    1  0.5  0.5    0    1  0.5  0.5    0    1  1.0  1.0    0
+## Liar         1  0.5  0.5    0    1  0.5  0.5    0    0  0.0  1.0    1
+## Liar         1  0.5  0.5    0    1  0.5  0.5    0    0  0.0  1.0    1
+## 
 ## $Agents
 ##            OldRep ThisRep SmoothRep NArow ParticipationR RelativePart
-## True      0.05556 0.05556   0.05556     8         0.3326      0.05544
-## Distort 1 0.05556 0.05556   0.05556     8         0.3326      0.05544
-## True      0.05556 0.05556   0.05556     8         0.3326      0.05544
-## Distort 2 0.05556 0.05556   0.05556     8         0.3326      0.05544
-## Liar      0.05556 0.05556   0.05556     8         0.3326      0.05544
-## Liar      0.05556 0.05556   0.05556     8         0.3326      0.05544
-## True      0.05556 0.04244   0.05424     8         0.3262      0.05437
-## Distort 1 0.05556 0.05556   0.05556     8         0.3262      0.05437
-## True      0.05556 0.04244   0.05424     8         0.3262      0.05437
-## Distort 2 0.05556 0.05556   0.05556     8         0.3262      0.05437
-## Liar      0.05556 0.11111   0.06111     8         0.3262      0.05437
-## Liar      0.05556 0.11111   0.06111     8         0.3262      0.05437
-## True      0.05556 0.06867   0.05687     8         0.3411      0.05685
-## Distort 1 0.05556 0.05556   0.05556     8         0.3411      0.05685
-## True      0.05556 0.06867   0.05687     8         0.3411      0.05685
-## Distort 2 0.05556 0.05556   0.05556     8         0.3411      0.05685
-## Liar      0.05556 0.00000   0.05000     8         0.3411      0.05685
-## Liar      0.05556 0.00000   0.05000     8         0.3411      0.05685
+## True      0.05556 0.05556   0.05556     8         0.3333      0.05556
+## Distort 1 0.05556 0.05556   0.05556     8         0.3333      0.05556
+## True      0.05556 0.05556   0.05556     8         0.3333      0.05556
+## Distort 2 0.05556 0.05556   0.05556     8         0.3333      0.05556
+## Liar      0.05556 0.05556   0.05556     8         0.3333      0.05556
+## Liar      0.05556 0.05556   0.05556     8         0.3333      0.05556
+## True      0.05556 0.04244   0.05424     8         0.3333      0.05556
+## Distort 1 0.05556 0.05556   0.05556     8         0.3333      0.05556
+## True      0.05556 0.04244   0.05424     8         0.3333      0.05556
+## Distort 2 0.05556 0.05556   0.05556     8         0.3333      0.05556
+## Liar      0.05556 0.11111   0.06111     8         0.3333      0.05556
+## Liar      0.05556 0.11111   0.06111     8         0.3333      0.05556
+## True      0.05556 0.06867   0.05687     8         0.3333      0.05556
+## Distort 1 0.05556 0.05556   0.05556     8         0.3333      0.05556
+## True      0.05556 0.06867   0.05687     8         0.3333      0.05556
+## Distort 2 0.05556 0.05556   0.05556     8         0.3333      0.05556
+## Liar      0.05556 0.00000   0.05000     8         0.3333      0.05556
+## Liar      0.05556 0.00000   0.05000     8         0.3333      0.05556
 ##           RowBonus
-## True       0.05548
-## Distort 1  0.05548
-## True       0.05548
-## Distort 2  0.05548
-## Liar       0.05548
-## Liar       0.05548
-## True       0.05433
-## Distort 1  0.05477
-## True       0.05433
-## Distort 2  0.05477
-## Liar       0.05662
-## Liar       0.05662
-## True       0.05686
-## Distort 1  0.05642
-## True       0.05686
-## Distort 2  0.05642
-## Liar       0.05457
-## Liar       0.05457
+## True       0.05556
+## Distort 1  0.05556
+## True       0.05556
+## Distort 2  0.05556
+## Liar       0.05556
+## Liar       0.05556
+## True       0.05512
+## Distort 1  0.05556
+## True       0.05512
+## Distort 2  0.05556
+## Liar       0.05741
+## Liar       0.05741
+## True       0.05599
+## Distort 1  0.05556
+## True       0.05599
+## Distort 2  0.05556
+## Liar       0.05370
+## Liar       0.05370
 ## 
 ## $Contracts
-##                        C1.1       C2.1      C3.0      C4.0     C1.1
-## First Loading    -8.466e-16 -7.733e-16 8.253e-16 8.594e-16  0.42533
-## ConoutRAW         8.889e-01  5.000e-01 5.000e-01 1.111e-01  0.87778
-## Consensus Reward  1.647e-01  0.000e+00 0.000e+00 1.647e-01  0.16002
-## Certainty         6.049e-01  0.000e+00 0.000e+00 6.049e-01  0.57086
-## Agreement         2.172e-01  9.255e-01 9.255e-01 2.172e-01  0.19577
-## RelativeAg        3.161e-02  1.347e-01 1.347e-01 3.161e-02  0.02849
-## NAs Filled        1.200e+01  1.200e+01 1.200e+01 1.200e+01 12.00000
-## ParticipationC    3.333e-01  3.333e-01 3.333e-01 3.333e-01  0.34182
-## Contract Bonus    1.105e-01  5.556e-02 5.556e-02 1.105e-01  0.11031
-## ConoutFinal       1.000e+00  5.000e-01 5.000e-01 0.000e+00  1.00000
-##                       C2.1       C3.0     C4.0     C1.1       C2.1
-## First Loading    2.629e-01 -0.2628656 -0.42533 -0.42533 -0.2628656
-## ConoutRAW        4.931e-01  0.5068670  0.12222  0.90000  0.5068670
-## Consensus Reward 2.909e-03  0.0029088  0.16002  0.16943  0.0029088
-## Certainty        1.886e-04  0.0001886  0.57086  0.64000  0.0001886
-## Agreement        9.249e-01  0.9249339  0.19577  0.24688  0.9249339
-## RelativeAg       1.346e-01  0.1346253  0.02849  0.03593  0.1346253
-## NAs Filled       1.200e+01 12.0000000 12.00000 12.00000 12.0000000
-## ParticipationC   3.418e-01  0.3418215  0.34182  0.32485  0.3248452
-## Contract Bonus   5.794e-02  0.0579398  0.11031  0.11062  0.0551105
-## ConoutFinal      5.000e-01  0.5000000  0.00000  1.00000  0.5000000
-##                       C3.0     C4.0
-## First Loading    2.629e-01  0.42533
-## ConoutRAW        4.931e-01  0.10000
-## Consensus Reward 2.909e-03  0.16943
-## Certainty        1.886e-04  0.64000
-## Agreement        9.249e-01  0.24687
-## RelativeAg       1.346e-01  0.03593
-## NAs Filled       1.200e+01 12.00000
-## ParticipationC   3.248e-01  0.32485
-## Contract Bonus   5.511e-02  0.11062
-## ConoutFinal      5.000e-01  0.00000
+##                        C1.1       C2.1      C3.0      C4.0    C1.1
+## First Loading    -8.466e-16 -7.733e-16 8.253e-16 8.594e-16  0.4253
+## ConoutRAW         8.889e-01  5.000e-01 5.000e-01 1.111e-01  0.8778
+## Consensus Reward  1.647e-01  0.000e+00 0.000e+00 1.647e-01  0.1600
+## Certainty         6.049e-01  0.000e+00 0.000e+00 6.049e-01  0.5709
+## NAs Filled        1.200e+01  1.200e+01 1.200e+01 1.200e+01 12.0000
+## ParticipationC    3.333e-01  3.333e-01 3.333e-01 3.333e-01  0.3418
+## Contract Bonus    1.105e-01  5.556e-02 5.556e-02 1.105e-01  0.1103
+## ConoutFinal       1.000e+00  5.000e-01 5.000e-01 0.000e+00  1.0000
+##                       C2.1       C3.0    C4.0    C1.1       C2.1      C3.0
+## First Loading    2.629e-01 -0.2628656 -0.4253 -0.4253 -0.2628656 2.629e-01
+## ConoutRAW        4.931e-01  0.5068670  0.1222  0.9000  0.5068670 4.931e-01
+## Consensus Reward 2.909e-03  0.0029088  0.1600  0.1694  0.0029088 2.909e-03
+## Certainty        1.886e-04  0.0001886  0.5709  0.6400  0.0001886 1.886e-04
+## NAs Filled       1.200e+01 12.0000000 12.0000 12.0000 12.0000000 1.200e+01
+## ParticipationC   3.418e-01  0.3418215  0.3418  0.3248  0.3248452 3.248e-01
+## Contract Bonus   5.794e-02  0.0579398  0.1103  0.1106  0.0551105 5.511e-02
+## ConoutFinal      5.000e-01  0.5000000  0.0000  1.0000  0.5000000 5.000e-01
+##                     C4.0
+## First Loading     0.4253
+## ConoutRAW         0.1000
+## Consensus Reward  0.1694
+## Certainty         0.6400
+## NAs Filled       12.0000
+## ParticipationC    0.3248
+## Contract Bonus    0.1106
+## ConoutFinal       0.0000
 </code></pre>
 
 <pre><code class="r">Factory(Scenarios$Riven2)
@@ -1954,85 +2227,101 @@ Factory(Scenarios$Riven)
 ## Liar        NA   NA   NA   NA   NA   NA   NA   NA    0    0    1    1
 ## Liar        NA   NA   NA   NA   NA   NA   NA   NA    0    0    1    1
 ## 
+## $Filled
+##           C1.1 C2.1 C3.0 C4.0 C1.1 C2.1 C3.0 C4.0 C1.1 C2.1 C3.0 C4.0
+## True         1  1.0  0.0    0    1  0.5  0.5    0    1  0.5  0.5    0
+## Distort 1    1  0.0  0.0    0    1  0.5  0.5    0    1  0.5  0.5    0
+## True         1  1.0  0.0    0    1  0.5  0.5    0    1  0.5  0.5    0
+## Distort 2    1  1.0  1.0    0    1  0.5  0.5    0    1  0.5  0.5    0
+## Liar         0  0.0  1.0    1    1  0.5  0.5    0    1  0.5  0.5    0
+## Liar         0  0.0  1.0    1    1  0.5  0.5    0    1  0.5  0.5    0
+## True         1  0.5  0.5    0    1  1.0  0.0    0    1  0.5  0.5    0
+## Distort 1    1  0.5  0.5    0    1  0.0  0.0    0    1  0.5  0.5    0
+## True         1  0.5  0.5    0    1  1.0  0.0    0    1  0.5  0.5    0
+## Distort 2    1  0.5  0.5    0    1  1.0  1.0    0    1  0.5  0.5    0
+## Liar         1  0.5  0.5    0    0  0.0  1.0    1    1  0.5  0.5    0
+## Liar         1  0.5  0.5    0    0  0.0  1.0    1    1  0.5  0.5    0
+## True         1  0.5  0.5    0    1  0.5  0.5    0    1  1.0  0.0    0
+## Distort 1    1  0.5  0.5    0    1  0.5  0.5    0    1  0.0  0.0    0
+## True         1  0.5  0.5    0    1  0.5  0.5    0    1  1.0  0.0    0
+## Distort 2    1  0.5  0.5    0    1  0.5  0.5    0    1  1.0  1.0    0
+## Liar         1  0.5  0.5    0    1  0.5  0.5    0    0  0.0  1.0    1
+## Liar         1  0.5  0.5    0    1  0.5  0.5    0    0  0.0  1.0    1
+## 
 ## $Agents
 ##            OldRep ThisRep SmoothRep NArow ParticipationR RelativePart
-## True      0.05556 0.05556   0.05556     8         0.3326      0.05515
-## Distort 1 0.05556 0.05556   0.05556     8         0.3326      0.05515
-## True      0.05556 0.05556   0.05556     8         0.3326      0.05515
-## Distort 2 0.05556 0.05556   0.05556     8         0.3326      0.05515
-## Liar      0.05556 0.05556   0.05556     8         0.3326      0.05515
-## Liar      0.05556 0.05556   0.05556     8         0.3326      0.05515
-## True      0.05556 0.04244   0.05424     7         0.3579      0.05933
-## Distort 1 0.05556 0.05556   0.05556     8         0.3262      0.05409
-## True      0.05556 0.04244   0.05424     8         0.3262      0.05409
-## Distort 2 0.05556 0.05556   0.05556     8         0.3262      0.05409
-## Liar      0.05556 0.11111   0.06111     8         0.3262      0.05409
-## Liar      0.05556 0.11111   0.06111     8         0.3262      0.05409
-## True      0.05556 0.06867   0.05687     8         0.3411      0.05655
-## Distort 1 0.05556 0.05556   0.05556     8         0.3411      0.05655
-## True      0.05556 0.06867   0.05687     8         0.3411      0.05655
-## Distort 2 0.05556 0.05556   0.05556     8         0.3411      0.05655
-## Liar      0.05556 0.00000   0.05000     8         0.3411      0.05655
-## Liar      0.05556 0.00000   0.05000     8         0.3411      0.05655
+## True      0.05556 0.05556   0.05556     8         0.3333      0.05479
+## Distort 1 0.05556 0.05556   0.05556     8         0.3333      0.05479
+## True      0.05556 0.05556   0.05556     8         0.3333      0.05479
+## Distort 2 0.05556 0.05556   0.05556     8         0.3333      0.05479
+## Liar      0.05556 0.05556   0.05556     8         0.3333      0.05479
+## Liar      0.05556 0.05556   0.05556     8         0.3333      0.05479
+## True      0.05556 0.04244   0.05424     7         0.4167      0.06849
+## Distort 1 0.05556 0.05556   0.05556     8         0.3333      0.05479
+## True      0.05556 0.04244   0.05424     8         0.3333      0.05479
+## Distort 2 0.05556 0.05556   0.05556     8         0.3333      0.05479
+## Liar      0.05556 0.11111   0.06111     8         0.3333      0.05479
+## Liar      0.05556 0.11111   0.06111     8         0.3333      0.05479
+## True      0.05556 0.06867   0.05687     8         0.3333      0.05479
+## Distort 1 0.05556 0.05556   0.05556     8         0.3333      0.05479
+## True      0.05556 0.06867   0.05687     8         0.3333      0.05479
+## Distort 2 0.05556 0.05556   0.05556     8         0.3333      0.05479
+## Liar      0.05556 0.00000   0.05000     8         0.3333      0.05479
+## Liar      0.05556 0.00000   0.05000     8         0.3333      0.05479
 ##           RowBonus
-## True       0.05529
-## Distort 1  0.05529
-## True       0.05529
-## Distort 2  0.05529
-## Liar       0.05529
-## Liar       0.05529
-## True       0.05761
-## Distort 1  0.05458
-## True       0.05414
-## Distort 2  0.05458
-## Liar       0.05646
-## Liar       0.05646
-## True       0.05666
-## Distort 1  0.05622
-## True       0.05666
-## Distort 2  0.05622
-## Liar       0.05434
-## Liar       0.05434
+## True       0.05505
+## Distort 1  0.05505
+## True       0.05505
+## Distort 2  0.05505
+## Liar       0.05505
+## Liar       0.05505
+## True       0.06368
+## Distort 1  0.05505
+## True       0.05461
+## Distort 2  0.05505
+## Liar       0.05693
+## Liar       0.05693
+## True       0.05549
+## Distort 1  0.05505
+## True       0.05549
+## Distort 2  0.05505
+## Liar       0.05317
+## Liar       0.05317
 ## 
 ## $Contracts
-##                        C1.1       C2.1      C3.0      C4.0     C1.1
-## First Loading    -8.466e-16 -7.733e-16 8.253e-16 8.594e-16  0.42533
-## ConoutRAW         8.889e-01  5.000e-01 5.000e-01 1.111e-01  0.87778
-## Consensus Reward  1.647e-01  0.000e+00 0.000e+00 1.647e-01  0.16002
-## Certainty         6.049e-01  0.000e+00 0.000e+00 6.049e-01  0.57086
-## Agreement         2.172e-01  9.255e-01 9.255e-01 2.172e-01  0.19577
-## RelativeAg        3.161e-02  1.347e-01 1.347e-01 3.161e-02  0.02849
-## NAs Filled        1.100e+01  1.200e+01 1.200e+01 1.200e+01 12.00000
-## ParticipationC    3.876e-01  3.333e-01 3.333e-01 3.333e-01  0.34182
-## Contract Bonus    1.190e-01  5.443e-02 5.443e-02 1.101e-01  0.10990
-## ConoutFinal       1.000e+00  5.000e-01 5.000e-01 0.000e+00  1.00000
-##                       C2.1       C3.0     C4.0     C1.1       C2.1
-## First Loading    2.629e-01 -0.2628656 -0.42533 -0.42533 -0.2628656
-## ConoutRAW        4.931e-01  0.5068670  0.12222  0.90000  0.5068670
-## Consensus Reward 2.909e-03  0.0029088  0.16002  0.16943  0.0029088
-## Certainty        1.886e-04  0.0001886  0.57086  0.64000  0.0001886
-## Agreement        9.249e-01  0.9249339  0.19577  0.24688  0.9249339
-## RelativeAg       1.346e-01  0.1346253  0.02849  0.03593  0.1346253
-## NAs Filled       1.200e+01 12.0000000 12.00000 12.00000 12.0000000
-## ParticipationC   3.418e-01  0.3418215  0.34182  0.32485  0.3248452
-## Contract Bonus   5.680e-02  0.0568007  0.10990  0.11031  0.0540286
-## ConoutFinal      5.000e-01  0.5000000  0.00000  1.00000  0.5000000
-##                       C3.0     C4.0
-## First Loading    2.629e-01  0.42533
-## ConoutRAW        4.931e-01  0.10000
-## Consensus Reward 2.909e-03  0.16943
-## Certainty        1.886e-04  0.64000
-## Agreement        9.249e-01  0.24687
-## RelativeAg       1.346e-01  0.03593
-## NAs Filled       1.200e+01 12.00000
-## ParticipationC   3.248e-01  0.32485
-## Contract Bonus   5.403e-02  0.11031
-## ConoutFinal      5.000e-01  0.00000
+##                        C1.1       C2.1      C3.0      C4.0    C1.1
+## First Loading    -8.466e-16 -7.733e-16 8.253e-16 8.594e-16  0.4253
+## ConoutRAW         8.889e-01  5.000e-01 5.000e-01 1.111e-01  0.8778
+## Consensus Reward  1.647e-01  0.000e+00 0.000e+00 1.647e-01  0.1600
+## Certainty         6.049e-01  0.000e+00 0.000e+00 6.049e-01  0.5709
+## NAs Filled        1.100e+01  1.200e+01 1.200e+01 1.200e+01 12.0000
+## ParticipationC    3.876e-01  3.333e-01 3.333e-01 3.333e-01  0.3418
+## Contract Bonus    1.190e-01  5.444e-02 5.444e-02 1.101e-01  0.1099
+## ConoutFinal       1.000e+00  5.000e-01 5.000e-01 0.000e+00  1.0000
+##                       C2.1       C3.0    C4.0    C1.1       C2.1      C3.0
+## First Loading    2.629e-01 -0.2628656 -0.4253 -0.4253 -0.2628656 2.629e-01
+## ConoutRAW        4.931e-01  0.5068670  0.1222  0.9000  0.5068670 4.931e-01
+## Consensus Reward 2.909e-03  0.0029088  0.1600  0.1694  0.0029088 2.909e-03
+## Certainty        1.886e-04  0.0001886  0.5709  0.6400  0.0001886 1.886e-04
+## NAs Filled       1.200e+01 12.0000000 12.0000 12.0000 12.0000000 1.200e+01
+## ParticipationC   3.418e-01  0.3418215  0.3418  0.3248  0.3248452 3.248e-01
+## Contract Bonus   5.681e-02  0.0568096  0.1099  0.1103  0.0540370 5.404e-02
+## ConoutFinal      5.000e-01  0.5000000  0.0000  1.0000  0.5000000 5.000e-01
+##                     C4.0
+## First Loading     0.4253
+## ConoutRAW         0.1000
+## Consensus Reward  0.1694
+## Certainty         0.6400
+## NAs Filled       12.0000
+## ParticipationC    0.3248
+## Contract Bonus    0.1103
+## ConoutFinal       0.0000
 </code></pre>
 
 <pre><code class="r">
-# !!! Must FillNa with .5 FIRST, then average in, to prevent monopoly voting
-# on brand-new contracts. (Actually, if it will eventually be ruled .5).
+# !!! Must FillNa with .5 FIRST, then average in, to prevent monopoly
+# voting on brand-new contracts. (Actually, if it will eventually be ruled
+# .5).
 
 # Voting Across Time Later Votes should count more ! ...simple change =
 # ConoutFinal becomes exponentially smoothed result of previous chains. !
@@ -2049,8 +2338,8 @@ Factory(Scenarios$Riven)
 # TO-DO Cascading reputation .6,.5,.3.,2., etc = dexp(nrow(Mg))
 
 # Mysterious behavior - loading only on first factor solutions 1- ignore.
-# incentives will encourage filling out of contracts on &#39;obvious&#39; events 2 -
-# use later factors. Unknown what behavior could result from this
+# incentives will encourage filling out of contracts on &#39;obvious&#39; events 2
+# - use later factors. Unknown what behavior could result from this
 </code></pre>
 
 <h2>Additive Reputation</h2>
@@ -2224,14 +2513,14 @@ system.time(print(&quot;1&quot;))
 </code></pre>
 
 <pre><code>##    user  system elapsed 
-##       0       0       0
+##    0.02    0.00    0.01
 </code></pre>
 
 <pre><code class="r">system.time(TestLimit(1000, 100))
 </code></pre>
 
 <pre><code>##    user  system elapsed 
-##     0.7     0.0     0.7
+##    0.87    0.00    0.88
 </code></pre>
 
 <pre><code class="r"># user system elapsed 0.66 0.00 0.65
@@ -2240,17 +2529,19 @@ system.time(print(&quot;1&quot;))
 
 
 
-# system.time(TestLimit(100000,100)) user system elapsed 134.08 0.80 134.96
+# system.time(TestLimit(100000,100)) user system elapsed 134.08 0.80
+# 134.96
 
 # Solutions
 
 # [1] - cap the number of rows in its current state, it is basically
-# unlimited - unrealistic the first 100,000 votes are probably decentralized
-# enough ...how low should this number go? (can be a f[ncol(Vmatrix)]) given
-# that reputation is fully additive, this would discourage the spreading of
-# reputations this would also solve the &#39;dust bust&#39; question (ie suck up any
-# accounts with tiny dust amounts of reputation) can add the slow retarget
-# to make this grow over the next thousand years (every 4 years?)
+# unlimited - unrealistic the first 100,000 votes are probably
+# decentralized enough ...how low should this number go? (can be a
+# f[ncol(Vmatrix)]) given that reputation is fully additive, this would
+# discourage the spreading of reputations this would also solve the &#39;dust
+# bust&#39; question (ie suck up any accounts with tiny dust amounts of
+# reputation) can add the slow retarget to make this grow over the next
+# thousand years (every 4 years?)
 
 # after simply listing the specifics of this solution I realize it is the
 # best candidate
@@ -2262,46 +2553,46 @@ system.time(print(&quot;1&quot;))
 # Steps
 
 # [1] [CANCEL - BAD IDEA] Reward later factors (Comp.2, 3)? Seems
-# risky...lets square the loadings or something to truly emphasize the first
-# factor.  [2] [DONE] Build R (reward matrix) as a proportion.  [3] [DONE]
-# What if the guy has no idea? NAs [4] [DONE] Fix &#39;perfect consensus&#39; bug.
-# [5] Reward function: a% of current reserve pool? [yes], payouts over time
-# ? [this is whats happening, not finished yet] [6] Scale Cost By Funds
-# availiable [????] [7] Add payment functionality (pay-per-vote) [8]
-# Functionality for new arrivals..old contracts missing data.  [9] [DONE]
-# Remove incentive to create contracts where consensus is @.5 !  [10.a]
-# [DONE] Univariate fill missing data in an incentive-consistent way.
-# [10.b] [part-DONE] Multivariate fill missing data (recursive?
-# bootstrapped?) [chose simultaneous prediction, and ignore] [10.c - FillNa
-# should faithfully reproduce .5s]
+# risky...lets square the loadings or something to truly emphasize the
+# first factor.  [2] [DONE] Build R (reward matrix) as a proportion.  [3]
+# [DONE] What if the guy has no idea? NAs [4] [DONE] Fix &#39;perfect
+# consensus&#39; bug.  [5] Reward function: a% of current reserve pool? [yes],
+# payouts over time ? [this is whats happening, not finished yet] [6]
+# Scale Cost By Funds availiable [????] [7] Add payment functionality
+# (pay-per-vote) [8] Functionality for new arrivals..old contracts missing
+# data.  [9] [DONE] Remove incentive to create contracts where consensus
+# is @.5 !  [10.a] [DONE] Univariate fill missing data in an
+# incentive-consistent way.  [10.b] [part-DONE] Multivariate fill missing
+# data (recursive? bootstrapped?) [chose simultaneous prediction, and
+# ignore] [10.c - FillNa should faithfully reproduce .5s]
 
 # [adding a NA to a contract can wipe out the validations there, ONLY when
-# filling NA, - fix by using exponential smoothing to calc Rewards] [Fixed!]
-# [11] Ask - Ask people the outcomes of contracts...how to maximize
-# (contract reward? d(Cr)?)
+# filling NA, - fix by using exponential smoothing to calc Rewards]
+# [Fixed!] [11] Ask - Ask people the outcomes of contracts...how to
+# maximize (contract reward? d(Cr)?)
 
-# 
+#
 
 # [20 - Discourage &#39;Obvious Outcome&#39; Contracts by fee for open interest
 # (more disagreement)]
 
-### 
+###
 
 
 
 
 
-# [14] Subsidized Events - Principals paying Agents to influence the outcome
-# of contracts.
+# [14] Subsidized Events - Principals paying Agents to influence the
+# outcome of contracts.
 
 
 # [14a] A market for an event will allow it&#39;s occurance to be noted by the
 # Factory after it&#39;s occurance.  [14b] Partition a &#39;Verification Space&#39;
 # (private information known only to the agent: date, time, colour, etc).
-# [14c] Allow private bets within the Verification Space - possibly a second
-# set of Colored Coins &#39;specical coin&#39;.  [14d] At EoC, people collect
-# proportional to their holdings of insider-information coins.  [14e]
-# Assurance contracts to allow anyone to fund a &#39;club good&#39; event.
+# [14c] Allow private bets within the Verification Space - possibly a
+# second set of Colored Coins &#39;specical coin&#39;.  [14d] At EoC, people
+# collect proportional to their holdings of insider-information coins.
+# [14e] Assurance contracts to allow anyone to fund a &#39;club good&#39; event.
 
 </code></pre>
 
